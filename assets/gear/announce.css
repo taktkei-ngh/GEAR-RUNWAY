@@ -1,0 +1,37 @@
+/* Thông báo cửa hàng: thẻ trắng nhỏ ở góc dưới, không có lớp phủ nên không chặn thao tác mua sắm. */
+.gr-ann { --ink: #0e0e0e; --or: #E96818; position: fixed; z-index: 90; left: clamp(12px, 2vw, 28px); bottom: clamp(12px, 2vw, 28px); width: min(480px, calc(100vw - 24px)); box-sizing: border-box;
+  display: grid; grid-template-columns: 132px minmax(0, 1fr); grid-template-areas: "logo head" "logo body" "logo cta"; column-gap: 20px; row-gap: 10px; align-items: start;
+  padding: 22px 22px 22px 20px; background: #fff; color: var(--ink); border: 1px solid rgba(14,14,14,.1); border-radius: 20px;
+  box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 24px 60px -20px rgba(14,14,14,.35), 0 6px 16px -8px rgba(14,14,14,.18);
+  font-family: var(--gear-font, "Inter Gear", Inter, system-ui, sans-serif); opacity: 0; transform: translate3d(0, 16px, 0); pointer-events: none;
+  transition: opacity .55s cubic-bezier(.22,.8,.26,1), transform .55s cubic-bezier(.22,.8,.26,1); }
+.gr-ann *, .gr-ann *::before, .gr-ann *::after { box-sizing: border-box; }
+.gr-ann::before { content: ""; position: absolute; left: 20px; top: -1px; width: 44px; height: 3px; border-radius: 0 0 3px 3px; background: var(--or); }
+.gr-ann.is-in { opacity: 1; transform: none; pointer-events: auto; }
+.gr-ann.is-out { opacity: 0; transform: translate3d(0, 10px, 0); pointer-events: none; transition-duration: .35s; }
+.gr-ann__x { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; transition: background-color .2s; }
+.gr-ann__x:hover, .gr-ann__x:focus-visible { background: rgba(14,14,14,.08); }
+.gr-ann__x:focus-visible, .gr-ann__cta:focus-visible { outline: 2px solid var(--or); outline-offset: 2px; }
+.gr-ann__logo { grid-area: logo; align-self: start; display: grid; place-items: center; aspect-ratio: 1; padding: 10px; border-radius: 16px; background: #fff; border: 1px solid rgba(14,14,14,.14); box-shadow: 0 8px 18px -12px rgba(14,14,14,.35); }
+.gr-ann__logo img { width: 100%; height: auto; display: block; }
+.gr-ann__head { grid-area: head; padding-right: 28px; }
+.gr-ann__eyebrow { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+.gr-ann__eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--or); flex: none; }
+.gr-ann__title { margin: 0; font-size: 19px; line-height: 1.22; font-weight: 700; letter-spacing: -.02em; }
+.gr-ann__title em { font-style: normal; color: var(--or); }
+.gr-ann__body { grid-area: body; }
+.gr-ann__body p { margin: 0 0 8px; font-size: 13.5px; line-height: 1.55; color: #55555b; }
+.gr-ann__body p:last-child { margin-bottom: 0; }
+.gr-ann__cta { grid-area: cta; justify-self: start; display: inline-flex; align-items: center; gap: 10px; margin-top: 4px; padding: 12px 20px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-decoration: none; transition: background-color .3s; }
+.gr-ann__cta span { transition: transform .3s; }
+.gr-ann__cta:hover, .gr-ann__cta:focus-visible { background: var(--or); }
+.gr-ann__cta:hover span { transform: translateX(3px); }
+@media (max-width: 640px) {
+  .gr-ann { left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); width: auto; grid-template-columns: 84px minmax(0, 1fr); grid-template-areas: "logo head" "body body" "cta cta"; column-gap: 14px; padding: 18px 16px 16px; border-radius: 18px; }
+  .gr-ann::before { left: 16px; }
+  .gr-ann__logo { padding: 7px; border-radius: 14px; }
+  .gr-ann__title { font-size: 16.5px; }
+  .gr-ann__body p { font-size: 13px; line-height: 1.5; }
+  .gr-ann__cta { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .gr-ann, .gr-ann.is-out { transform: none; transition: opacity .3s; } }

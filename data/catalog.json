@@ -1,0 +1,1824 @@
+{
+ "_huong_dan": "Nguồn dữ liệu duy nhất của website. Sửa file này rồi chạy: python3 tools/build.py. price = null -> hiện 'Liên hệ'. Để trống specs/description thì khối đó tự hiện 'Đang cập nhật'. Ảnh đặt tại assets/gear/products/<slug>/01.webp, 02.webp... (png/jpg/webp/avif đều được).",
+ "store": {
+  "name": "GEAR RUNWAY",
+  "tagline": "Gaming gear & thiết bị công nghệ",
+  "logo": "assets/gear/logo.png",
+  "currency": "VND",
+  "contact_label": "Liên hệ",
+  "order": {
+   "zalo": "",
+   "messenger": "",
+   "phone": "0777798847",
+   "form_url": ""
+  },
+  "top_links": [
+   "Hệ thống cửa hàng",
+   "Hỗ trợ",
+   "Bảo hành",
+   "Liên hệ"
+  ],
+  "contact": {
+   "hours": "8:00 – 12:00",
+   "hours_note": "Sáng, hằng ngày",
+   "address": "79H5+HV2, Khu phố 3, Dầu Tiếng, Hồ Chí Minh",
+   "map_query": "79H5+HV2, Khu phố 3, Dầu Tiếng, Hồ Chí Minh",
+   "map_url": "https://maps.app.goo.gl/5SFj4xwEfGrXmD4U8?g_st=ic",
+   "email": "nomura905010@gmail.com",
+   "phone": "0777798847"
+  },
+  "warranty": {
+   "title": "Chính sách bảo hành",
+   "items": [
+    "Bảo hành tùy theo từng sản phẩm. Tùy sản phẩm, có thể gồm bảo hành từ nhà sản xuất và/hoặc bảo hành từ RUNWAY GAMING.",
+    "Thời hạn bảo hành theo thông tin riêng của từng sản phẩm, không áp dụng một thời hạn chung.",
+    "Vui lòng liên hệ RUNWAY GAMING để được xác nhận hình thức và thời hạn bảo hành của sản phẩm trước khi mua."
+   ]
+  },
+  "reviews": {
+   "supabase_url": "",
+   "anon_key": ""
+  },
+  "social": {
+   "instagram": "",
+   "facebook": "",
+   "tiktok": "",
+   "youtube": ""
+  }
+ },
+ "categories": [
+  {
+   "slug": "mouse",
+   "name": "Mouse",
+   "title_vi": "Chuột gaming",
+   "short_vi": "Chuột"
+  },
+  {
+   "slug": "keyboard",
+   "name": "Keyboard",
+   "title_vi": "Bàn phím",
+   "short_vi": "Bàn phím"
+  },
+  {
+   "slug": "mousepad",
+   "name": "Mousepad",
+   "title_vi": "Lót chuột",
+   "short_vi": "Lót chuột"
+  },
+  {
+   "slug": "headset",
+   "name": "Headset",
+   "title_vi": "Tai nghe",
+   "short_vi": "Tai nghe"
+  },
+  {
+   "slug": "pc",
+   "name": "PC",
+   "title_vi": "PC",
+   "short_vi": "PC"
+  },
+  {
+   "slug": "laptop",
+   "name": "Laptop",
+   "title_vi": "Laptop",
+   "short_vi": "Laptop"
+  },
+  {
+   "slug": "accessories",
+   "name": "Accessories",
+   "title_vi": "Phụ kiện",
+   "short_vi": "Phụ kiện"
+  }
+ ],
+ "products": [
+  {
+   "slug": "atk-x1",
+   "name": "ATK X1",
+   "brand": "ATK",
+   "category": "mouse",
+   "price": null,
+   "variants": [
+    {
+     "title": "ATK X1 SE",
+     "price": null,
+     "price_display": "3xxk"
+    },
+    {
+     "title": "ATK X1 Ultimate",
+     "price": null,
+     "price_display": "7xxk"
+    }
+   ],
+   "description": "",
+   "specs": [
+    [
+     "Loại sản phẩm",
+     "Wireless Gaming Mouse"
+    ],
+    [
+     "Thương hiệu",
+     "ATK"
+    ],
+    [
+     "Kích thước",
+     "127 × 64 × 40mm"
+    ],
+    [
+     "Hình dáng",
+     "Symmetrical"
+    ],
+    [
+     "Phần mềm",
+     "ATK HUB"
+    ],
+    [
+     "ATK X1 SE · Cảm biến",
+     "PAW3395SE"
+    ],
+    [
+     "ATK X1 SE · Trọng lượng",
+     "Khoảng 54g"
+    ],
+    [
+     "ATK X1 SE · Kết nối",
+     "2.4GHz / Wired"
+    ],
+    [
+     "ATK X1 Ultimate · Cảm biến",
+     "PAW3950 Ultra"
+    ],
+    [
+     "ATK X1 Ultimate · MCU",
+     "Nordic 52840"
+    ],
+    [
+     "ATK X1 Ultimate · Trọng lượng",
+     "Khoảng 51–54g"
+    ],
+    [
+     "ATK X1 Ultimate · Polling rate",
+     "Up to 8000Hz"
+    ],
+    [
+     "ATK X1 Ultimate · Pin",
+     "500mAh"
+    ],
+    [
+     "ATK X1 Ultimate · Coating",
+     "Ice-Feel"
+    ],
+    [
+     "Giá chính xác",
+     "Vui lòng liên hệ admin"
+    ]
+   ],
+   "price_display": "3xxk"
+  },
+  {
+   "slug": "vxe-r1",
+   "name": "VXE R1",
+   "brand": "VXE",
+   "category": "mouse",
+   "price": null,
+   "variants": [
+    {
+     "title": "VXE R1",
+     "price": null,
+     "price_display": "2xxk"
+    },
+    {
+     "title": "VXE R1 Pro Max",
+     "price": null,
+     "price_display": "5xxk"
+    }
+   ],
+   "description": "",
+   "specs": [
+    [
+     "Loại sản phẩm",
+     "Wireless Gaming Mouse"
+    ],
+    [
+     "Thương hiệu",
+     "VXE"
+    ],
+    [
+     "Hình dáng",
+     "Symmetrical"
+    ],
+    [
+     "Phần mềm",
+     "ATK HUB"
+    ],
+    [
+     "VXE R1 · Cảm biến",
+     "PAW3395"
+    ],
+    [
+     "VXE R1 · Trọng lượng",
+     "Khoảng 51g"
+    ],
+    [
+     "VXE R1 · Kích thước",
+     "120.6 × 64 × 37.6mm"
+    ],
+    [
+     "VXE R1 · Polling rate",
+     "1000Hz"
+    ],
+    [
+     "VXE R1 · Kết nối",
+     "2.4GHz / Bluetooth / Wired"
+    ],
+    [
+     "VXE R1 Pro Max · Cảm biến",
+     "PAW3395"
+    ],
+    [
+     "VXE R1 Pro Max · MCU",
+     "Nordic 52840"
+    ],
+    [
+     "VXE R1 Pro Max · Trọng lượng",
+     "54g"
+    ],
+    [
+     "VXE R1 Pro Max · Kích thước",
+     "120.6 × 64.1 × 37.6mm"
+    ],
+    [
+     "VXE R1 Pro Max · Switch",
+     "Kailh White Blade"
+    ],
+    [
+     "VXE R1 Pro Max · Polling rate",
+     "Up to 4000Hz với receiver tương thích"
+    ],
+    [
+     "VXE R1 Pro Max · Kết nối",
+     "USB-C Wired / 2.4GHz Wireless"
+    ],
+    [
+     "VXE R1 Pro Max · Pin",
+     "500mAh"
+    ],
+    [
+     "VXE R1 Pro Max · Coating",
+     "Smooth Ice-Feel"
+    ],
+    [
+     "Giá chính xác",
+     "Vui lòng liên hệ admin"
+    ]
+   ],
+   "price_display": "2xxk"
+  },
+  {
+   "slug": "atk-a9",
+   "name": "ATK A9",
+   "brand": "ATK",
+   "category": "mouse",
+   "price": null,
+   "variants": [
+    {
+     "title": "ATK A9 Plus",
+     "price": null,
+     "price_display": "4xxk"
+    },
+    {
+     "title": "ATK Dragonfly A9 Ultimate",
+     "price": null,
+     "price_display": "8xxk"
+    }
+   ],
+   "description": "",
+   "specs": [
+    [
+     "Loại sản phẩm",
+     "Wireless Gaming Mouse"
+    ],
+    [
+     "Thương hiệu",
+     "ATK"
+    ],
+    [
+     "ATK A9 Plus · Cảm biến",
+     "PAW3395"
+    ],
+    [
+     "ATK A9 Plus · Trọng lượng",
+     "Khoảng 57g"
+    ],
+    [
+     "ATK A9 Plus · Kích thước",
+     "125 × 64 × 40mm"
+    ],
+    [
+     "ATK A9 Plus · Hình dáng",
+     "Symmetrical"
+    ],
+    [
+     "ATK A9 Plus · Switch",
+     "Huano Blue to Red Dot V2"
+    ],
+    [
+     "ATK A9 Plus · Polling rate",
+     "1000Hz"
+    ],
+    [
+     "ATK A9 Plus · Kết nối",
+     "2.4GHz / Bluetooth / Wired"
+    ],
+    [
+     "ATK A9 Plus · Pin",
+     "800mAh"
+    ],
+    [
+     "ATK A9 Plus · Coating",
+     "Ice-Feel"
+    ],
+    [
+     "ATK Dragonfly A9 Ultimate · Cảm biến",
+     "PixArt PAW3955 Master"
+    ],
+    [
+     "ATK Dragonfly A9 Ultimate · MCU",
+     "Nordic 54L15"
+    ],
+    [
+     "ATK Dragonfly A9 Ultimate · Trọng lượng",
+     "47 ± 3g"
+    ],
+    [
+     "ATK Dragonfly A9 Ultimate · Switch",
+     "ATK Swiftlight Optical"
+    ],
+    [
+     "ATK Dragonfly A9 Ultimate · Polling rate",
+     "8.000Hz (8K)"
+    ],
+    [
+     "ATK Dragonfly A9 Ultimate · DPI",
+     "Tối đa 50.000"
+    ],
+    [
+     "ATK Dragonfly A9 Ultimate · Encoder",
+     "TTC Gold"
+    ],
+    [
+     "ATK Dragonfly A9 Ultimate · Độ trễ",
+     "0.181ms (click)"
+    ],
+    [
+     "ATK Dragonfly A9 Ultimate · Kết nối",
+     "USB-C / 2.4GHz"
+    ],
+    [
+     "ATK Dragonfly A9 Ultimate · Pin",
+     "300mAh"
+    ],
+    [
+     "ATK Dragonfly A9 Ultimate · Thời lượng pin",
+     "Khoảng 300 giờ (1KHz)"
+    ],
+    [
+     "Giá chính xác",
+     "Vui lòng liên hệ admin"
+    ]
+   ],
+   "price_display": "4xxk"
+  },
+  {
+   "slug": "logitech-spl-2",
+   "name": "Logitech G PRO X SUPERLIGHT 2",
+   "brand": "Logitech G",
+   "category": "mouse",
+   "price": 1500000,
+   "variants": [],
+   "description": "",
+   "specs": [
+    [
+     "Loại sản phẩm",
+     "Wireless Gaming Mouse"
+    ],
+    [
+     "Thương hiệu",
+     "Logitech G"
+    ],
+    [
+     "Model",
+     "PRO X SUPERLIGHT 2"
+    ],
+    [
+     "Cảm biến",
+     "HERO 2"
+    ],
+    [
+     "Trọng lượng",
+     "60g"
+    ],
+    [
+     "Kích thước",
+     "125 × 63.5 × 40mm"
+    ],
+    [
+     "Switch",
+     "LIGHTFORCE Hybrid Optical-Mechanical"
+    ],
+    [
+     "Kết nối",
+     "LIGHTSPEED Wireless / USB"
+    ],
+    [
+     "Pin",
+     "Sạc USB-C"
+    ],
+    [
+     "Phần mềm",
+     "Logitech G HUB"
+    ]
+   ],
+   "price_display": "1.500.000 VND"
+  },
+  {
+   "slug": "win60",
+   "name": "AULA WIN60",
+   "brand": "AULA",
+   "category": "keyboard",
+   "price": null,
+   "variants": [],
+   "description": "",
+   "specs": [
+    [
+     "Loại sản phẩm",
+     "Mechanical Gaming Keyboard (Magnetic Hall Effect)"
+    ],
+    [
+     "Thương hiệu",
+     "AULA"
+    ],
+    [
+     "Model",
+     "WIN60"
+    ],
+    [
+     "Layout",
+     "60%"
+    ],
+    [
+     "Số phím",
+     "60"
+    ],
+    [
+     "Switch",
+     "Magnetic Hall Effect"
+    ],
+    [
+     "Polling rate",
+     "Up to 8000Hz"
+    ],
+    [
+     "Scan rate",
+     "32000Hz"
+    ],
+    [
+     "Hành trình kích hoạt",
+     "Khoảng 0.08–3.4mm hoặc 0.1–3.4mm (tùy phiên bản)"
+    ],
+    [
+     "Kết nối",
+     "USB-C Wired"
+    ],
+    [
+     "Tính năng",
+     "Rapid Trigger, Adjustable Actuation, RGB"
+    ],
+    [
+     "Phần mềm",
+     "Driver / Web Software (tùy phiên bản)"
+    ],
+    [
+     "Lưu ý",
+     "Thông số tùy phiên bản: cần phân biệt WIN60 HE, WIN60 Pro và WIN60 Max."
+    ],
+    [
+     "Giá chính xác",
+     "Vui lòng liên hệ admin"
+    ]
+   ],
+   "price_display": "3xxk"
+  },
+  {
+   "slug": "mad-68r",
+   "name": "MADLIONS MAD68R",
+   "brand": "MADLIONS",
+   "category": "keyboard",
+   "price": null,
+   "variants": [],
+   "description": "",
+   "specs": [
+    [
+     "Loại sản phẩm",
+     "Magnetic Hall Effect Gaming Keyboard"
+    ],
+    [
+     "Thương hiệu",
+     "MADLIONS"
+    ],
+    [
+     "Model",
+     "MAD68R"
+    ],
+    [
+     "Layout",
+     "68 keys"
+    ],
+    [
+     "Switch",
+     "Magnetic Hall Effect"
+    ],
+    [
+     "Scan rate",
+     "32000Hz (theo dữ liệu hiện có)"
+    ],
+    [
+     "Độ trễ",
+     "Khoảng 0.125ms"
+    ],
+    [
+     "Độ chính xác RT",
+     "0.01mm (theo dữ liệu hiện có)"
+    ],
+    [
+     "Kết nối",
+     "Wired"
+    ],
+    [
+     "Keycap",
+     "PBT (tùy phiên bản)"
+    ],
+    [
+     "Plate",
+     "Metal (tùy phiên bản)"
+    ],
+    [
+     "Tính năng",
+     "Rapid Trigger, Adjustable Actuation, RGB"
+    ],
+    [
+     "Lưu ý",
+     "Không phải MAD68R Air."
+    ],
+    [
+     "Giá chính xác",
+     "Vui lòng liên hệ admin"
+    ]
+   ],
+   "price_display": "5xxk"
+  },
+  {
+   "slug": "aula-f75",
+   "name": "AULA F75",
+   "brand": "AULA",
+   "category": "keyboard",
+   "price": null,
+   "variants": [
+    {
+     "title": "AULA F75"
+    },
+    {
+     "title": "AULA F75 Pro"
+    }
+   ],
+   "description": "",
+   "specs": []
+  },
+  {
+   "slug": "air-68",
+   "name": "MCHOSE ACE 68 AIR",
+   "brand": "MCHOSE",
+   "category": "keyboard",
+   "price": null,
+   "variants": [
+    {
+     "title": "ACE 68 AIR Esports",
+     "price": null,
+     "price_display": "7xxk"
+    },
+    {
+     "title": "ACE 68 AIR Ultra Esports",
+     "price": null,
+     "price_display": "7xxk"
+    }
+   ],
+   "description": "",
+   "specs": [
+    [
+     "Loại sản phẩm",
+     "Magnetic Hall Effect Gaming Keyboard"
+    ],
+    [
+     "Thương hiệu",
+     "MCHOSE"
+    ],
+    [
+     "Model",
+     "ACE 68 AIR"
+    ],
+    [
+     "Trọng lượng",
+     "777g"
+    ],
+    [
+     "Kích thước",
+     "314 × 116.5 × 34.6mm"
+    ],
+    [
+     "Layout",
+     "68 keys"
+    ],
+    [
+     "Hành trình kích hoạt",
+     "0.1–3.4mm"
+    ],
+    [
+     "Kết nối",
+     "USB-C Wired"
+    ],
+    [
+     "Keycap",
+     "Cherry Profile PBT"
+    ],
+    [
+     "Đèn nền",
+     "RGB / ARGB (tùy phiên bản)"
+    ],
+    [
+     "Tính năng",
+     "Rapid Trigger, SOCD, RS, DKS, MT, TGL, Macro; Hot-swappable Magnetic Switches"
+    ],
+    [
+     "Phần mềm",
+     "MCHOSE M HUB"
+    ],
+    [
+     "Bộ nhớ onboard",
+     "Hỗ trợ"
+    ],
+    [
+     "Lưu ý",
+     "RT range tùy phiên bản. Không phải ACE 68 thường hay MAD68R."
+    ],
+    [
+     "ACE 68 AIR Esports · Switch",
+     "Kailh Magnetic God Switch"
+    ],
+    [
+     "ACE 68 AIR Esports · Polling rate",
+     "8000Hz"
+    ],
+    [
+     "ACE 68 AIR Esports · Scan rate",
+     "128K"
+    ],
+    [
+     "ACE 68 AIR Esports · Độ trễ",
+     "0.1ms"
+    ],
+    [
+     "ACE 68 AIR Esports · Độ chính xác RT",
+     "0.005mm"
+    ],
+    [
+     "ACE 68 AIR Ultra Esports · Switch",
+     "Mount Tai Magnetic Switch GT"
+    ],
+    [
+     "ACE 68 AIR Ultra Esports · Polling rate",
+     "8000Hz"
+    ],
+    [
+     "ACE 68 AIR Ultra Esports · Scan rate",
+     "256K"
+    ],
+    [
+     "ACE 68 AIR Ultra Esports · Độ trễ",
+     "0.08ms"
+    ],
+    [
+     "ACE 68 AIR Ultra Esports · Độ chính xác RT",
+     "0.001mm"
+    ],
+    [
+     "Giá chính xác",
+     "Vui lòng liên hệ admin"
+    ]
+   ],
+   "price_display": "7xxk",
+   "official_source": "https://www.mchose.store/products/mchose-ace-68-air-hall-effect-magnetic-switch-gaming-keyboard"
+  },
+  {
+   "slug": "ek75",
+   "name": "DAREU EK75",
+   "brand": "DAREU",
+   "category": "keyboard",
+   "price": null,
+   "variants": [],
+   "description": "",
+   "specs": [
+    [
+     "Loại sản phẩm",
+     "Mechanical Keyboard"
+    ],
+    [
+     "Thương hiệu",
+     "DAREU"
+    ],
+    [
+     "Model",
+     "EK75"
+    ],
+    [
+     "Layout",
+     "75%"
+    ],
+    [
+     "Số phím",
+     "80"
+    ],
+    [
+     "Mounting",
+     "Gasket Mount"
+    ],
+    [
+     "Kết nối",
+     "Wired / Tri-mode (tùy phiên bản)"
+    ],
+    [
+     "Pin",
+     "4000mAh (bản không dây)"
+    ],
+    [
+     "Keycap",
+     "PBT"
+    ],
+    [
+     "Tính năng",
+     "Hot-swap, RGB, Rotary Knob"
+    ],
+    [
+     "Tương thích",
+     "Windows / macOS"
+    ],
+    [
+     "Lưu ý",
+     "Cần phân biệt EK75 có dây, EK75 không dây; EK75 Pro là sản phẩm riêng."
+    ],
+    [
+     "Giá chính xác",
+     "Vui lòng liên hệ admin"
+    ]
+   ],
+   "price_display": "2xxk"
+  },
+  {
+   "slug": "chosen-pad",
+   "name": "God Chosen x Evilzinho Artemis99 Control",
+   "brand": "God Chosen",
+   "category": "mousepad",
+   "price": 599000,
+   "variants": [],
+   "description": "",
+   "specs": [
+    [
+     "Loại sản phẩm",
+     "Gaming Mousepad"
+    ],
+    [
+     "Thương hiệu",
+     "God Chosen"
+    ],
+    [
+     "Model",
+     "Artemis99 Control"
+    ],
+    [
+     "Bề mặt",
+     "Artemis99"
+    ],
+    [
+     "Loại bề mặt",
+     "Control"
+    ],
+    [
+     "Glide",
+     "Controlled"
+    ],
+    [
+     "Nhắm tới",
+     "FPS Gaming"
+    ],
+    [
+     "Gợi ý sử dụng",
+     "Tactical FPS, Tracking, Micro-adjustment"
+    ],
+    [
+     "Lưu ý",
+     "Collaboration: Evilzinho."
+    ]
+   ],
+   "price_display": "599.000 VND"
+  },
+  {
+   "slug": "mchose-a7-v2-pro",
+   "name": "MCHOSE A7 V2 Pro",
+   "brand": "MCHOSE",
+   "category": "mouse",
+   "price": null,
+   "variants": [],
+   "description": "",
+   "specs": [
+    [
+     "Loại sản phẩm",
+     "Wireless Gaming Mouse"
+    ],
+    [
+     "Thương hiệu",
+     "MCHOSE"
+    ],
+    [
+     "Model",
+     "A7 V2 Pro"
+    ],
+    [
+     "Cảm biến",
+     "PAW3395"
+    ],
+    [
+     "MCU",
+     "Realtek Chipset"
+    ],
+    [
+     "Trọng lượng",
+     "Khoảng 59g"
+    ],
+    [
+     "Kích thước",
+     "125.84 × 63.24 × 39.78mm"
+    ],
+    [
+     "Switch",
+     "Omron Mechanical Switch"
+    ],
+    [
+     "Polling rate",
+     "Up to 8000Hz (tùy receiver)"
+    ],
+    [
+     "Kết nối",
+     "USB-C / 2.4GHz / Bluetooth"
+    ],
+    [
+     "Pin",
+     "500mAh"
+    ],
+    [
+     "Coating",
+     "Super Glide Coating"
+    ],
+    [
+     "Phần mềm",
+     "MCHOSE HUB / Web Driver"
+    ],
+    [
+     "Giá chính xác",
+     "Vui lòng liên hệ admin"
+    ]
+   ],
+   "price_display": "3xxk"
+  },
+  {
+   "slug": "mchose-a7-ultra",
+   "name": "MCHOSE A7 Ultra",
+   "brand": "MCHOSE",
+   "category": "mouse",
+   "price": 500000,
+   "variants": [],
+   "description": "",
+   "specs": [
+    [
+     "Loại sản phẩm",
+     "Wireless Gaming Mouse"
+    ],
+    [
+     "Thương hiệu",
+     "MCHOSE"
+    ],
+    [
+     "Model",
+     "A7 Ultra"
+    ],
+    [
+     "Cảm biến",
+     "PAW3950"
+    ],
+    [
+     "Trọng lượng",
+     "Khoảng 59g (theo dữ liệu dòng A7 Ultra)"
+    ],
+    [
+     "Polling rate",
+     "Up to 8000Hz (theo cấu hình tham khảo)"
+    ],
+    [
+     "Kết nối",
+     "Tri-mode (theo cấu hình tham khảo)"
+    ],
+    [
+     "Pin",
+     "500mAh (theo cấu hình tham khảo)"
+    ],
+    [
+     "Lưu ý",
+     "Thông số tham khảo, tùy phiên bản. Chưa xác nhận là A7 V2 Ultra."
+    ]
+   ],
+   "price_display": "500.000 VND"
+  },
+  {
+   "slug": "razer-v3-pro",
+   "name": "Razer V3 Pro Mouse",
+   "brand": "Razer",
+   "category": "mouse",
+   "price": null,
+   "variants": [],
+   "description": "",
+   "specs": [
+    [
+     "Loại sản phẩm",
+     "Gaming Mouse (Wireless Gaming Mouse)"
+    ],
+    [
+     "Thương hiệu",
+     "Razer"
+    ],
+    [
+     "Model",
+     "V3 Pro"
+    ],
+    [
+     "Cảm biến",
+     "Razer Focus Pro 35K Optical Sensor Gen 2"
+    ],
+    [
+     "Trọng lượng",
+     "54g (Black) / 55g (White)"
+    ],
+    [
+     "Kích thước",
+     "127.1 × 63.9 × 39.9mm"
+    ],
+    [
+     "Hình dáng",
+     "Symmetrical"
+    ],
+    [
+     "Polling rate",
+     "Up to 8000Hz với HyperPolling Wireless Dongle tương thích"
+    ],
+    [
+     "Kết nối",
+     "Wired USB-A / Razer HyperPolling Wireless Dongle"
+    ],
+    [
+     "Phần mềm",
+     "Razer Synapse 4"
+    ],
+    [
+     "Nguồn",
+     "https://www.razer.com/synapse-4"
+    ],
+    [
+     "Giá chính xác",
+     "Vui lòng liên hệ admin"
+    ]
+   ],
+   "price_display": "1tr5xx",
+   "official_source": "https://www.razer.com/synapse-4"
+  },
+  {
+   "slug": "ek75-pro",
+   "name": "DAREU EK75 Pro",
+   "brand": "DAREU",
+   "category": "keyboard",
+   "price": 400000,
+   "variants": [],
+   "description": "",
+   "specs": [
+    [
+     "Loại sản phẩm",
+     "Mechanical Gaming Keyboard"
+    ],
+    [
+     "Thương hiệu",
+     "DAREU"
+    ],
+    [
+     "Model",
+     "EK75 Pro"
+    ],
+    [
+     "Trọng lượng",
+     "Khoảng 706 ± 15g"
+    ],
+    [
+     "Kích thước",
+     "333 × 139.7 × 39mm"
+    ],
+    [
+     "Layout",
+     "75%"
+    ],
+    [
+     "Số phím",
+     "81"
+    ],
+    [
+     "Switch",
+     "DAREU Customized Mechanical Switch"
+    ],
+    [
+     "Hot-swap",
+     "3-pin / 5-pin"
+    ],
+    [
+     "Mounting",
+     "Gasket Mount"
+    ],
+    [
+     "Kết nối",
+     "Bluetooth 5.1 / 2.4GHz / USB Wired"
+    ],
+    [
+     "Pin",
+     "4000mAh"
+    ],
+    [
+     "Keycap",
+     "PBT Double-shot"
+    ],
+    [
+     "Plate",
+     "PC"
+    ],
+    [
+     "PCB",
+     "1.2mm Flex-cut FR4 PCB"
+    ],
+    [
+     "Giảm âm",
+     "Latex Foam / IXPE / PET"
+    ],
+    [
+     "Đèn nền",
+     "South-facing RGB"
+    ],
+    [
+     "Núm xoay",
+     "Hỗ trợ"
+    ],
+    [
+     "Tương thích",
+     "Windows / macOS / iOS / Android"
+    ],
+    [
+     "Nguồn",
+     "https://dareu.com/products/dareu-ek75-pro/"
+    ]
+   ],
+   "price_display": "400.000 VND",
+   "official_source": "https://dareu.com/products/dareu-ek75-pro/"
+  },
+  {
+   "slug": "leobog-hi75c-pro",
+   "name": "Leobog Hi75C Pro",
+   "brand": "Leobog",
+   "category": "keyboard",
+   "price": null,
+   "variants": [],
+   "description": "",
+   "specs": [
+    [
+     "##",
+     "Tổng quan"
+    ],
+    [
+     "Loại sản phẩm",
+     "Mechanical Gaming Keyboard"
+    ],
+    [
+     "Thương hiệu",
+     "Leobog"
+    ],
+    [
+     "Model",
+     "Hi75C Pro"
+    ],
+    [
+     "Layout",
+     "75%"
+    ],
+    [
+     "Số phím",
+     "81 phím + núm xoay đa chức năng"
+    ],
+    [
+     "##",
+     "Cấu trúc"
+    ],
+    [
+     "Vỏ",
+     "Nhôm (nhôm đúc / CNC / sơn tĩnh điện tùy phiên bản)"
+    ],
+    [
+     "Mounting",
+     "Gasket mount"
+    ],
+    [
+     "Giảm âm",
+     "Đa lớp foam tiêu âm"
+    ],
+    [
+     "Plate",
+     "PC"
+    ],
+    [
+     "PCB",
+     "Mạch xuôi (south-facing) 1.2mm"
+    ],
+    [
+     "##",
+     "Switch & keycap"
+    ],
+    [
+     "Hot-swap",
+     "5 pin (một số bản kit ghi nhận 3/5 pin)"
+    ],
+    [
+     "Switch",
+     "Tùy phiên bản, như Ice Vein Linear (42g, độ bền 60 triệu lần nhấn) hoặc Reaper Linear"
+    ],
+    [
+     "Keycap",
+     "PBT (thường là PBT Double-Shot hoặc Dye-Sublimation tùy bản)"
+    ],
+    [
+     "##",
+     "Đèn nền & kết nối"
+    ],
+    [
+     "Đèn nền",
+     "LED RGB mạch xuôi (khoảng 16–16,8 triệu màu, nhiều hiệu ứng)"
+    ],
+    [
+     "Kết nối",
+     "3 chế độ: Bluetooth, không dây 2.4GHz và có dây USB Type-C"
+    ],
+    [
+     "Pin",
+     "4000mAh; khoảng 20 giờ bật RGB hoặc tối đa 333 giờ tắt RGB (theo công bố)"
+    ],
+    [
+     "##",
+     "Kích thước & trọng lượng"
+    ],
+    [
+     "Kích thước",
+     "Khoảng 329,5 × 136 × 44,3 mm (có thể chênh lệch nhẹ theo bản)"
+    ],
+    [
+     "Trọng lượng",
+     "Khoảng 1,23 kg – 1,5 kg tùy phiên bản"
+    ],
+    [
+     "##",
+     "Tương thích & phần mềm"
+    ],
+    [
+     "Hệ điều hành",
+     "Windows, macOS (một số bản hỗ trợ thêm Android/iOS)"
+    ],
+    [
+     "Phần mềm",
+     "Hỗ trợ phần mềm tùy chỉnh phím trên Windows; không hỗ trợ QMK/VIA"
+    ],
+    [
+     "##",
+     "Mua hàng"
+    ],
+    [
+     "Giá chính xác",
+     "Vui lòng liên hệ admin"
+    ]
+   ],
+   "price_display": "7xxk"
+  },
+  {
+   "slug": "aula-s75-pro",
+   "name": "AULA S75 Pro",
+   "brand": "AULA",
+   "category": "keyboard",
+   "price": null,
+   "variants": [],
+   "description": "",
+   "specs": [
+    [
+     "Loại sản phẩm",
+     "Wireless Mechanical Gaming Keyboard"
+    ],
+    [
+     "Thương hiệu",
+     "AULA"
+    ],
+    [
+     "Model",
+     "S75 Pro"
+    ],
+    [
+     "Layout",
+     "75%"
+    ],
+    [
+     "Số phím",
+     "80"
+    ],
+    [
+     "Switch",
+     "Pre-lubed Linear Switch (tùy SKU)"
+    ],
+    [
+     "Hot-swap",
+     "3-pin / 5-pin"
+    ],
+    [
+     "Kết nối",
+     "USB-C Wired / 2.4GHz / Bluetooth 5.0"
+    ],
+    [
+     "Pin",
+     "4000mAh"
+    ],
+    [
+     "Keycap",
+     "Side-Printed PBT"
+    ],
+    [
+     "Đèn nền",
+     "RGB"
+    ],
+    [
+     "Màn hình",
+     "Customizable LCD Screen"
+    ],
+    [
+     "Núm xoay",
+     "Multi-function Rotary Knob"
+    ],
+    [
+     "Tính năng",
+     "Macro Programming, Screen Customization, RGB"
+    ],
+    [
+     "Tương thích",
+     "Windows / macOS / iOS / Android"
+    ],
+    [
+     "Phần mềm",
+     "AULA S75 Pro Driver"
+    ],
+    [
+     "Nguồn",
+     "https://www.aulagaming.com/pages/aula-s75-pro-details"
+    ],
+    [
+     "Giá chính xác",
+     "Vui lòng liên hệ admin"
+    ]
+   ],
+   "price_display": "8xxk",
+   "official_source": "https://www.aulagaming.com/pages/aula-s75-pro-details"
+  },
+  {
+   "slug": "atk-mercury-m1",
+   "name": "ATK Mercury M1",
+   "brand": "ATK",
+   "category": "headset",
+   "price": null,
+   "variants": [],
+   "description": "",
+   "specs": [
+    [
+     "Loại sản phẩm",
+     "Wireless Gaming Headset"
+    ],
+    [
+     "Thương hiệu",
+     "ATK"
+    ],
+    [
+     "Model",
+     "Mercury M1"
+    ],
+    [
+     "Độ trễ",
+     "Khoảng 13ms (2.4GHz)"
+    ],
+    [
+     "Kết nối",
+     "2.4GHz / Bluetooth 5.3 / USB-C Wired"
+    ],
+    [
+     "Pin",
+     "1200mAh"
+    ],
+    [
+     "Thời lượng pin",
+     "Khoảng 60 giờ (50% volume, bật đèn)"
+    ],
+    [
+     "Driver",
+     "50mm"
+    ],
+    [
+     "Micro",
+     "ENC Noise Reduction"
+    ],
+    [
+     "Âm thanh",
+     "Virtual 7.1 / 360° Stereo Surround"
+    ],
+    [
+     "Tương thích",
+     "PC / Android / iOS / Nintendo Switch / PS4 / PS5"
+    ],
+    [
+     "Phần mềm",
+     "ATK HUB"
+    ],
+    [
+     "Lưu ý",
+     "Cần phân biệt M1 và M1 SE."
+    ],
+    [
+     "Nguồn",
+     "https://atkgear.vn/atk-mercury-i-esports-wireless-tri-mode-headset/"
+    ],
+    [
+     "Giá chính xác",
+     "Vui lòng liên hệ admin"
+    ]
+   ],
+   "price_display": "4xxk",
+   "official_source": "https://atkgear.vn/atk-mercury-i-esports-wireless-tri-mode-headset/"
+  },
+  {
+   "slug": "gk-kunten-pro",
+   "name": "GK KUNTEN PRO",
+   "brand": "GK",
+   "category": "headset",
+   "price": null,
+   "variants": [],
+   "description": "IEM có dây với Dynamic Driver KUN thế hệ 2 (10 mm), dây mạ bạc 2-pin 0.78 mm. Đầu cắm 3.5 mm hoặc USB-C tùy phiên bản; có hai màu Matte Black và Champagne Gold.",
+   "specs": [
+    [
+     "##",
+     "Tổng quan"
+    ],
+    [
+     "Loại sản phẩm",
+     "IEM có dây"
+    ],
+    [
+     "Thương hiệu",
+     "GK"
+    ],
+    [
+     "Model",
+     "KUNTEN PRO"
+    ],
+    [
+     "Màu sắc",
+     "Matte Black, Champagne Gold"
+    ],
+    [
+     "##",
+     "Âm thanh"
+    ],
+    [
+     "Driver",
+     "Dynamic Driver KUN thế hệ 2, 10 mm"
+    ],
+    [
+     "Dải tần",
+     "20 Hz – 40 kHz"
+    ],
+    [
+     "Trở kháng",
+     "43Ω"
+    ],
+    [
+     "Độ nhạy",
+     "109 dB/mW tại 1 kHz (theo công bố)"
+    ],
+    [
+     "##",
+     "Dây & kết nối"
+    ],
+    [
+     "Dây",
+     "Mạ bạc, dài khoảng 1.2 m"
+    ],
+    [
+     "Chân cắm tai nghe",
+     "2-pin 0.78 mm"
+    ],
+    [
+     "Đầu cắm",
+     "3.5 mm hoặc USB-C (tùy phiên bản)"
+    ],
+    [
+     "##",
+     "Mua hàng"
+    ],
+    [
+     "Giá chính xác",
+     "Vui lòng liên hệ admin"
+    ]
+   ],
+   "price_display": "3xxk (giá chờ xác nhận)"
+  },
+  {
+   "slug": "simgot-eg280",
+   "name": "SIMGOT EG280 GAMING IEM",
+   "brand": "SIMGOT",
+   "category": "headset",
+   "price": 1000000,
+   "variants": [],
+   "description": "IEM định hướng gaming, hỗ trợ nhận biết vị trí âm thanh. Cấu hình 1 Dynamic Driver + 1 Planar Driver, có micro phù hợp voice chat và chơi game, kèm adapter USB-C có DAC.",
+   "specs": [
+    [
+     "##",
+     "Tổng quan"
+    ],
+    [
+     "Loại sản phẩm",
+     "IEM gaming"
+    ],
+    [
+     "Thương hiệu",
+     "SIMGOT"
+    ],
+    [
+     "Model",
+     "EG280 Gaming IEM"
+    ],
+    [
+     "Định hướng",
+     "Gaming, hỗ trợ nhận biết vị trí âm thanh"
+    ],
+    [
+     "##",
+     "Âm thanh"
+    ],
+    [
+     "Driver",
+     "1 Dynamic Driver + 1 Planar Driver"
+    ],
+    [
+     "##",
+     "Micro & phụ kiện"
+    ],
+    [
+     "Micro",
+     "Có, phù hợp voice chat và chơi game"
+    ],
+    [
+     "Kèm theo",
+     "Adapter USB-C có DAC"
+    ],
+    [
+     "##",
+     "Dây & kết nối"
+    ],
+    [
+     "Dây",
+     "Tháo rời, dài khoảng 1.7 m"
+    ],
+    [
+     "Chân cắm tai nghe",
+     "2-pin 0.78 mm"
+    ]
+   ],
+   "price_display": "1.000.000 VND"
+  },
+  {
+   "slug": "misheng-gemini",
+   "name": "MISHENG GEMINI",
+   "brand": "MISHENG",
+   "category": "headset",
+   "price": null,
+   "variants": [],
+   "description": "Tai nghe gaming In-Ear có dây, có micro. Màng loa composite LCP, dây mạ bạc 4 lõi, thiết kế công thái học; tập trung vào định vị âm thanh và khả năng tái tạo giọng nói.",
+   "specs": [
+    [
+     "##",
+     "Tổng quan"
+    ],
+    [
+     "Loại sản phẩm",
+     "Tai nghe gaming In-Ear có dây"
+    ],
+    [
+     "Thương hiệu",
+     "MISHENG"
+    ],
+    [
+     "Model",
+     "GEMINI"
+    ],
+    [
+     "Định hướng",
+     "Tập trung định vị âm thanh và khả năng tái tạo giọng nói"
+    ],
+    [
+     "Thiết kế",
+     "Công thái học"
+    ],
+    [
+     "##",
+     "Âm thanh"
+    ],
+    [
+     "Màng loa",
+     "Composite LCP"
+    ],
+    [
+     "##",
+     "Micro & phụ kiện"
+    ],
+    [
+     "Micro",
+     "Có"
+    ],
+    [
+     "Kèm theo",
+     "Dây chuyển USB sang 3.5 mm"
+    ],
+    [
+     "##",
+     "Dây"
+    ],
+    [
+     "Dây",
+     "Mạ bạc 4 lõi"
+    ],
+    [
+     "##",
+     "Mua hàng"
+    ],
+    [
+     "Giá chính xác",
+     "Vui lòng liên hệ admin"
+    ]
+   ],
+   "price_display": "4xxk (giá chờ xác nhận)"
+  },
+  {
+   "slug": "simgot-ew300",
+   "name": "SIMGOT EW300",
+   "brand": "SIMGOT",
+   "category": "headset",
+   "price": 999000,
+   "variants": [],
+   "description": "IEM ba driver gồm 1 Dynamic Driver 10 mm, 1 Planar Magnetic Driver và 1 Piezoelectric Ceramic Driver, kết nối 2-pin. Micro chỉ có trên phiên bản DSP; các phiên bản khác không có micro.",
+   "specs": [
+    [
+     "##",
+     "Tổng quan"
+    ],
+    [
+     "Loại sản phẩm",
+     "In-Ear (IEM)"
+    ],
+    [
+     "Thương hiệu",
+     "SIMGOT"
+    ],
+    [
+     "Model",
+     "EW300"
+    ],
+    [
+     "##",
+     "Âm thanh"
+    ],
+    [
+     "Driver",
+     "1 Dynamic Driver 10 mm + 1 Planar Magnetic Driver + 1 Piezoelectric Ceramic Driver"
+    ],
+    [
+     "Dải tần",
+     "20 Hz – 20 kHz"
+    ],
+    [
+     "Trở kháng",
+     "28Ω"
+    ],
+    [
+     "Độ nhạy (ống thép bạc / vòng silicon đỏ)",
+     "121 dB"
+    ],
+    [
+     "Độ nhạy (ống đồng vàng / vòng silicon tím)",
+     "119 dB"
+    ],
+    [
+     "##",
+     "Kết nối & micro"
+    ],
+    [
+     "Kết nối",
+     "2-pin"
+    ],
+    [
+     "Phiên bản có micro",
+     "Phiên bản DSP"
+    ],
+    [
+     "Phiên bản không micro",
+     "Các phiên bản khác (không phải DSP)"
+    ]
+   ],
+   "price_display": "999.000 VND"
+  }
+ ],
+ "_vi_du_variants_specs": {
+  "variants": [
+   {
+    "title": "Đen"
+   },
+   {
+    "title": "Trắng"
+   }
+  ],
+  "specs": [
+   [
+    "Cảm biến",
+    "..."
+   ],
+   [
+    "Trọng lượng",
+    "..."
+   ]
+  ]
+ },
+ "sections": {
+  "home_hero_caption": [
+   "BỘ SƯU TẬP MỚI",
+   "GAMING GEAR"
+  ],
+  "home_hero_products": [
+   "win60",
+   "aula-f75",
+   "ek75",
+   "air-68",
+   "mad-68r",
+   "chosen-pad"
+  ],
+  "rail_title": "Keyboard Rail",
+  "rail_caption": [
+   "BÀN PHÍM & CHUỘT",
+   "CHỌN GEAR CỦA BẠN"
+  ],
+  "rail_products": [
+   "win60",
+   "atk-x1",
+   "vxe-r1",
+   "mad-68r",
+   "ek75",
+   "logitech-spl-2",
+   "air-68",
+   "atk-a9",
+   "chosen-pad"
+  ],
+  "orbit_title": "Mouse Orbit",
+  "orbit_products": [
+   "atk-x1",
+   "vxe-r1",
+   "atk-a9",
+   "logitech-spl-2"
+  ],
+  "about_text": "Gear chuẩn thi đấu. Chúng tôi chọn những thiết bị hoạt động tốt hơn và bền hơn cho game thủ Việt Nam.",
+  "banner_text": "Gear mới. Không giới hạn.",
+  "category_cover": {
+   "mouse": "vxe-r1",
+   "keyboard": "ek75",
+   "mousepad": "chosen-pad"
+  },
+  "brand": {
+   "eyebrow": "GEAR RUNWAY",
+   "statement": [
+    "Một setup,",
+    "chọn đúng",
+    "từng món."
+   ],
+   "text": "GEAR RUNWAY là cửa hàng gaming gear và thiết bị công nghệ: chuột, bàn phím, lót chuột, tai nghe và nhiều hơn nữa. Bạn có thể xem hàng trực tiếp và được tư vấn để chọn đúng món cho cách chơi của mình."
+  },
+  "why": {
+   "title": "Tại sao bạn nên chọn Runway Gaming?",
+   "items": [
+    {
+     "t": "Tư vấn trực tiếp",
+     "d": "Giá và cấu hình trao đổi trực tiếp với cửa hàng. Bấm Liên hệ để được tư vấn món phù hợp."
+    },
+    {
+     "t": "Xem hàng tại cửa hàng",
+     "d": "Ghé cửa hàng xem sản phẩm thật, mỗi ngày 8:00 – 12:00."
+    },
+    {
+     "t": "Bảo hành theo sản phẩm",
+     "d": "Bảo hành tùy theo từng sản phẩm, có thể từ nhà sản xuất và/hoặc từ RUNWAY GAMING. Thời hạn theo thông tin riêng của từng sản phẩm."
+    },
+    {
+     "t": "Nhiều phiên bản",
+     "d": "Một số mẫu có nhiều phiên bản, như VXE R1 / R1 Pro Max hay AULA F75 / F75 Pro, để bạn chọn đúng bản mình cần."
+    }
+   ]
+  },
+  "closing": {
+   "title": "Sẵn sàng nâng cấp setup?",
+   "text": "Chọn gear bạn thích, thêm vào giỏ và gửi đơn, hoặc nhắn trực tiếp để được tư vấn."
+  }
+ },
+ "setups": {
+  "title": "Try the Setup.",
+  "subtitle": "Sáu bộ setup phối sẵn. Chạm vào điểm ghim để xem từng món.",
+  "items": [
+   {
+    "name": "FPS Esports",
+    "image": "",
+    "products": [
+     "atk-x1",
+     "win60",
+     "chosen-pad"
+    ]
+   },
+   {
+    "name": "Ultralight",
+    "image": "",
+    "products": [
+     "vxe-r1",
+     "mad-68r",
+     "chosen-pad"
+    ]
+   },
+   {
+    "name": "Pro Wireless",
+    "image": "",
+    "products": [
+     "logitech-spl-2",
+     "aula-f75",
+     "chosen-pad"
+    ]
+   },
+   {
+    "name": "Daily Driver",
+    "image": "",
+    "products": [
+     "atk-a9",
+     "mad-68r",
+     "chosen-pad"
+    ]
+   },
+   {
+    "name": "Compact 68",
+    "image": "",
+    "products": [
+     "vxe-r1",
+     "air-68",
+     "chosen-pad"
+    ]
+   },
+   {
+    "name": "Full Control",
+    "image": "",
+    "products": [
+     "atk-a9",
+     "ek75",
+     "chosen-pad"
+    ]
+   }
+  ]
+ },
+ "_ghi_chu_phien_ban": "Sản phẩm có nhiều phiên bản: khách chọn ở trang sản phẩm / Runway / Orbit. Thêm phiên bản = thêm {\"title\": \"...\", \"price\": null} vào variants."
+}

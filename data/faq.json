@@ -1,0 +1,605 @@
+{
+ "_huong_dan": "Nội dung trang FAQ. s='c': có cơ sở từ thông tin cửa hàng/website; s='p': đang CHỜ CHỦ CỬA HÀNG XÁC NHẬN (hiện nhãn 'Chờ xác nhận'). Sửa câu trả lời rồi đổi s='p' thành 'c' để bỏ nhãn. Chạy: python3 tools/build_support.py. Cú pháp: [[chữ|đường-dẫn-từ-gốc-site]], {HOURS} {HOURS_NOTE} {ADDRESS} {EMAIL} lấy từ data/catalog.json.",
+ "categories": [
+  {
+   "id": "san-pham",
+   "name": "Sản phẩm"
+  },
+  {
+   "id": "don-hang",
+   "name": "Đơn hàng"
+  },
+  {
+   "id": "van-chuyen",
+   "name": "Vận chuyển"
+  },
+  {
+   "id": "giao-hang",
+   "name": "Giao hàng"
+  },
+  {
+   "id": "doi-tra",
+   "name": "Đổi và trả hàng"
+  },
+  {
+   "id": "thanh-toan",
+   "name": "Thanh toán và đặt hàng"
+  },
+  {
+   "id": "bao-hanh",
+   "name": "Bảo hành và hỗ trợ"
+  },
+  {
+   "id": "giam-gia",
+   "name": "Giảm giá và khuyến mãi"
+  },
+  {
+   "id": "dang-ky",
+   "name": "Đăng ký và tài khoản"
+  },
+  {
+   "id": "bao-mat",
+   "name": "Bảo mật và quyền riêng tư"
+  },
+  {
+   "id": "khac",
+   "name": "Chủ đề khác"
+  }
+ ],
+ "quick_help": [
+  {
+   "t": "Thông tin vận chuyển",
+   "d": "SPX Express, phí và thời gian giao",
+   "href": "pages/shipping-policy/index.html"
+  },
+  {
+   "t": "Theo dõi đơn hàng",
+   "d": "Cách kiểm tra tình trạng đơn",
+   "href": "#cat-giao-hang"
+  },
+  {
+   "t": "Đổi trả & bảo hành",
+   "d": "Đổi trả 7 ngày, hoàn tiền, bảo hành",
+   "href": "pages/return-policy/index.html"
+  },
+  {
+   "t": "Phần mềm & hướng dẫn",
+   "d": "ATK HUB, QMK, Synapse…",
+   "href": "pages/resources/index.html"
+  }
+ ],
+ "questions": [
+  {
+   "cat": "san-pham",
+   "q": "Vì sao nhiều sản phẩm hiển thị “Liên hệ” thay vì giá?",
+   "a": "Một số sản phẩm chưa niêm yết giá cố định trên website. Giá và cấu hình được trao đổi trực tiếp với cửa hàng: bạn chỉ cần bấm Liên hệ để được tư vấn món phù hợp.\nSản phẩm nào đã có giá thì giá được hiển thị ngay trên trang sản phẩm.",
+   "s": "c",
+   "id": 1
+  },
+  {
+   "cat": "san-pham",
+   "q": "Một số mẫu có nhiều phiên bản, tôi nên chọn thế nào?",
+   "a": "Các mẫu như VXE R1, ATK X1, ATK A9, AULA F75 hay MCHOSE ACE 68 AIR có nhiều phiên bản. Bạn chọn phiên bản ngay trên trang sản phẩm. Nếu chưa chắc phiên bản nào hợp với mình, hãy nhắn cho cửa hàng để được tư vấn.",
+   "s": "c",
+   "id": 2
+  },
+  {
+   "cat": "san-pham",
+   "q": "Tôi có thể xem hàng trực tiếp trước khi mua không?",
+   "a": "Có. Bạn có thể ghé cửa hàng để xem sản phẩm thật và được tư vấn trực tiếp.\nGiờ mở cửa của cửa hàng: {HOURS} ({HOURS_NOTE}).\nĐịa chỉ: {ADDRESS}.\nNếu muốn xem hình ảnh thực tế trước, bạn có thể nhắn Facebook Trung Nguyễn.",
+   "s": "c",
+   "id": 3
+  },
+  {
+   "cat": "san-pham",
+   "q": "Tôi tải phần mềm và driver cho chuột, bàn phím ở đâu?",
+   "a": "Bạn xem trang [[Phần mềm & tài nguyên|pages/resources/index.html]]. Trang này chỉ liệt kê phần mềm có nguồn chính thức đã được kiểm tra, ví dụ ATK HUB, QMK web driver và Razer Synapse 4. Các phần mềm khác sẽ được bổ sung sau khi xác minh nguồn tải.",
+   "s": "c",
+   "id": 4
+  },
+  {
+   "cat": "san-pham",
+   "q": "Làm sao biết sản phẩm nào hợp với cách chơi của tôi?",
+   "a": "Bạn có thể dùng trợ lý AI Gear Finder ở trang chủ: nhập phong cách chơi, chọn nhu cầu, form chuột và ngân sách. Trợ lý sẽ ghi lại yêu cầu và liệt kê các mẫu cửa hàng đang có trong nhóm bạn quan tâm, nhưng chưa tự đánh giá mẫu nào hợp nhất. Bạn có thể gửi yêu cầu đó cho cửa hàng để được tư vấn trực tiếp.",
+   "s": "c",
+   "id": 5
+  },
+  {
+   "cat": "don-hang",
+   "q": "Tôi không tìm thấy đơn hàng sau khi đặt.",
+   "a": "Website chưa có trang tra cứu đơn hàng tự động, nên đơn được kiểm tra trực tiếp qua cửa hàng. Hãy [[liên hệ cửa hàng|pages/contact/index.html]] và cung cấp tên, thông tin liên hệ đã dùng khi gửi đơn cùng sản phẩm bạn đã chọn để được kiểm tra.",
+   "s": "c",
+   "id": 6
+  },
+  {
+   "cat": "don-hang",
+   "q": "Tôi lỡ đặt trùng đơn hàng. Tôi nên làm gì?",
+   "a": "Hãy [[liên hệ RUNWAY GAMING|pages/contact/index.html]] sớm nhất có thể để báo đơn bị trùng. Việc xử lý đơn trùng được xem xét theo từng trường hợp cụ thể và sẽ được RUNWAY GAMING xác nhận.",
+   "s": "c",
+   "id": 8
+  },
+  {
+   "cat": "don-hang",
+   "q": "Tôi có thể hủy hoặc thay đổi đơn hàng sau khi đặt không?",
+   "a": "Việc hủy hoặc thay đổi đơn hàng được xem xét theo từng trường hợp cụ thể. Vui lòng [[liên hệ RUNWAY GAMING|pages/contact/index.html]] sớm để được xác nhận.",
+   "s": "c",
+   "id": 9
+  },
+  {
+   "cat": "don-hang",
+   "q": "Điều gì xảy ra nếu tôi nhập sai địa chỉ giao hàng?",
+   "a": "Hãy báo cho RUNWAY GAMING ngay khi phát hiện nhập sai địa chỉ để được kiểm tra và hướng dẫn: [[liên hệ RUNWAY GAMING|pages/contact/index.html]].",
+   "s": "c",
+   "id": 10
+  },
+  {
+   "cat": "don-hang",
+   "q": "Vì sao đơn hàng của tôi chưa được xác nhận sau nhiều ngày?",
+   "a": "Website chưa có hệ thống cập nhật trạng thái đơn tự động; đơn được RUNWAY GAMING xác nhận trực tiếp qua tin nhắn. RUNWAY GAMING hỗ trợ 24/7 nhưng không cam kết phản hồi ngay lập tức. Nếu đơn chưa có phản hồi, hãy [[liên hệ RUNWAY GAMING|pages/contact/index.html]] qua hotline 0777798847 hoặc Messenger/Facebook Trung Nguyễn để được kiểm tra.",
+   "s": "c",
+   "id": 11
+  },
+  {
+   "cat": "van-chuyen",
+   "q": "RUNWAY GAMING giao hàng đến những khu vực nào?",
+   "a": "RUNWAY GAMING hỗ trợ giao hàng toàn quốc thông qua SPX Express và các đơn vị vận chuyển phù hợp khác, tùy từng trường hợp. Xem [[Chính sách vận chuyển và nhận hàng|pages/shipping-policy/index.html]].",
+   "s": "c",
+   "id": 12
+  },
+  {
+   "cat": "van-chuyen",
+   "q": "Phí vận chuyển được tính như thế nào?",
+   "a": "Phí vận chuyển phụ thuộc vào khu vực nhận hàng và đơn vị vận chuyển. Chi phí giao hàng được trao đổi và thống nhất trước khi xác nhận đơn; giá cuối cùng, gồm các khoản phí liên quan, được xác nhận qua tin nhắn trước khi gửi hàng. Bạn chỉ cần cung cấp địa chỉ nhận hàng để được tư vấn cụ thể.",
+   "s": "c",
+   "id": 13
+  },
+  {
+   "cat": "van-chuyen",
+   "q": "Tôi có thể chọn đơn vị vận chuyển không?",
+   "a": "RUNWAY GAMING giao hàng thông qua SPX Express và các đơn vị vận chuyển phù hợp khác. Nếu bạn có yêu cầu riêng về vận chuyển, hãy [[liên hệ RUNWAY GAMING|pages/contact/index.html]] trước khi đặt hàng.",
+   "s": "c",
+   "id": 14
+  },
+  {
+   "cat": "van-chuyen",
+   "q": "Có giao hàng đến hộp thư bưu điện hoặc địa chỉ quân đội không?",
+   "a": "Vui lòng [[liên hệ RUNWAY GAMING|pages/contact/index.html]] trước khi đặt hàng để được xác nhận.",
+   "s": "c",
+   "id": 15
+  },
+  {
+   "cat": "van-chuyen",
+   "q": "Vì sao kiện hàng bị hoàn về cửa hàng?",
+   "a": "Việc hoàn hàng về cửa hàng được xem xét theo từng trường hợp cụ thể. Hãy [[liên hệ RUNWAY GAMING|pages/contact/index.html]] để được hỗ trợ kiểm tra.",
+   "s": "c",
+   "id": 16
+  },
+  {
+   "cat": "van-chuyen",
+   "q": "Tôi có thể hoãn gửi hàng hoặc chọn ngày giao không?",
+   "a": "Thời gian giao hàng phụ thuộc vào từng đơn hàng. Bạn có thể ghi chú mong muốn khi trao đổi với RUNWAY GAMING; vui lòng [[liên hệ RUNWAY GAMING|pages/contact/index.html]] để được xác nhận.",
+   "s": "c",
+   "id": 17
+  },
+  {
+   "cat": "van-chuyen",
+   "q": "Có thể ghi kiện hàng là quà tặng hoặc khai giá trị khác không?",
+   "a": "Vui lòng [[liên hệ RUNWAY GAMING|pages/contact/index.html]] nếu bạn cần ghi chú đặc biệt cho đơn hàng để được xác nhận.",
+   "s": "c",
+   "id": 18
+  },
+  {
+   "cat": "giao-hang",
+   "q": "Tôi có thể theo dõi đơn hàng như thế nào?",
+   "a": "Vui lòng [[liên hệ RUNWAY GAMING|pages/contact/index.html]] để được hỗ trợ kiểm tra tình trạng đơn hàng. Website chưa có trang theo dõi đơn hàng tự động.",
+   "s": "c",
+   "id": 19
+  },
+  {
+   "cat": "giao-hang",
+   "q": "Vì sao thông tin theo dõi chưa được cập nhật?",
+   "a": "Hãy [[liên hệ RUNWAY GAMING|pages/contact/index.html]] kèm thông tin đơn hàng và sản phẩm đã đặt để RUNWAY GAMING kiểm tra giúp bạn.",
+   "s": "c",
+   "id": 20
+  },
+  {
+   "cat": "giao-hang",
+   "q": "Hệ thống ghi “đã giao” nhưng tôi chưa nhận được hàng. Tôi nên làm gì?",
+   "a": "Hãy [[liên hệ RUNWAY GAMING|pages/contact/index.html]] kèm thông tin đơn hàng để RUNWAY GAMING hỗ trợ kiểm tra. Cách xử lý được xem xét theo từng trường hợp cụ thể.",
+   "s": "c",
+   "id": 21
+  },
+  {
+   "cat": "giao-hang",
+   "q": "Nếu kiện hàng bị chậm hoặc thất lạc thì sao?",
+   "a": "Hãy [[liên hệ RUNWAY GAMING|pages/contact/index.html]] khi thấy đơn bị chậm hoặc nghi thất lạc. Cách xử lý được xem xét theo từng trường hợp cụ thể.",
+   "s": "c",
+   "id": 22
+  },
+  {
+   "cat": "giao-hang",
+   "q": "Nếu kiện hàng bị giao nhầm địa chỉ thì sao?",
+   "a": "Hãy [[liên hệ RUNWAY GAMING|pages/contact/index.html]] ngay và cung cấp thông tin đơn hàng. Cách xử lý được xem xét theo từng trường hợp cụ thể.",
+   "s": "c",
+   "id": 23
+  },
+  {
+   "cat": "giao-hang",
+   "q": "Tôi nên làm gì nếu sản phẩm bị hư hỏng khi nhận?",
+   "a": "Hãy [[liên hệ RUNWAY GAMING|pages/contact/index.html]] sớm và mô tả tình trạng sản phẩm, kèm hình ảnh hoặc video nếu có. RUNWAY GAMING hỗ trợ đổi trả trong vòng 7 ngày kể từ khi nhận hàng và xem xét theo từng trường hợp cụ thể. Xem [[Chính sách đổi trả và hoàn tiền|pages/return-policy/index.html]].",
+   "s": "c",
+   "id": 26
+  },
+  {
+   "cat": "giao-hang",
+   "q": "Làm thế nào để lấy thông tin liên hệ của đơn vị vận chuyển hoặc người giao hàng?",
+   "a": "Hãy [[liên hệ RUNWAY GAMING|pages/contact/index.html]] và cung cấp thông tin đơn hàng để RUNWAY GAMING hỗ trợ.",
+   "s": "c",
+   "id": 27
+  },
+  {
+   "cat": "giao-hang",
+   "q": "Điều gì xảy ra nếu tôi lỡ lần giao hàng?",
+   "a": "Hãy [[liên hệ RUNWAY GAMING|pages/contact/index.html]] để được hướng dẫn xử lý. Cách xử lý được xem xét theo từng trường hợp cụ thể.",
+   "s": "c",
+   "id": 28
+  },
+  {
+   "cat": "giao-hang",
+   "q": "Vì sao kiện hàng đến muộn hơn dự kiến?",
+   "a": "Thời gian giao hàng phụ thuộc vào từng đơn hàng và địa chỉ nhận hàng. Nếu bạn thấy bất thường, hãy [[liên hệ RUNWAY GAMING|pages/contact/index.html]] để được kiểm tra.",
+   "s": "c",
+   "id": 29
+  },
+  {
+   "cat": "doi-tra",
+   "q": "Chính sách đổi trả của RUNWAY GAMING là gì?",
+   "a": "RUNWAY GAMING hỗ trợ đổi trả trong vòng 7 ngày kể từ khi nhận hàng. Điều kiện đổi trả được xem xét theo từng trường hợp cụ thể, tùy theo tình trạng sản phẩm. Xem [[Chính sách đổi trả và hoàn tiền|pages/return-policy/index.html]].",
+   "s": "c",
+   "id": 30
+  },
+  {
+   "cat": "doi-tra",
+   "q": "Tôi có thể đổi hoặc trả sản phẩm như thế nào?",
+   "a": "Vui lòng [[liên hệ RUNWAY GAMING|pages/contact/index.html]] trước để được xác nhận hướng xử lý, kèm thông tin đơn hàng, sản phẩm và lý do đổi trả.",
+   "s": "c",
+   "id": 31
+  },
+  {
+   "cat": "doi-tra",
+   "q": "Sản phẩm của tôi bị lỗi. Tôi nên làm gì?",
+   "a": "Hãy mô tả lỗi và gửi kèm ảnh hoặc video qua [[liên hệ RUNWAY GAMING|pages/contact/index.html]]. Với sản phẩm cần bảo hành, xem [[Chính sách bảo hành|pages/warranty/index.html]]. Hướng xử lý được xem xét theo từng trường hợp cụ thể.",
+   "s": "c",
+   "id": 32
+  },
+  {
+   "cat": "doi-tra",
+   "q": "Tôi có thể trả lại một phần đơn hàng không?",
+   "a": "Việc trả một phần đơn hàng được xem xét theo từng trường hợp cụ thể. Vui lòng [[liên hệ RUNWAY GAMING|pages/contact/index.html]] để được xác nhận.",
+   "s": "c",
+   "id": 33
+  },
+  {
+   "cat": "doi-tra",
+   "q": "Tôi có được hoàn tiền không? Mất bao lâu?",
+   "a": "RUNWAY GAMING có hỗ trợ hoàn tiền đối với trường hợp đủ điều kiện. Điều kiện, hình thức và thời gian hoàn tiền được xác nhận theo từng trường hợp cụ thể; vui lòng [[liên hệ RUNWAY GAMING|pages/contact/index.html]] để được xác nhận. Xem [[Chính sách đổi trả và hoàn tiền|pages/return-policy/index.html]].",
+   "s": "c",
+   "id": 34
+  },
+  {
+   "cat": "doi-tra",
+   "q": "Ai chịu phí vận chuyển khi đổi trả?",
+   "a": "Phí vận chuyển khi đổi trả được xem xét theo từng trường hợp cụ thể; RUNWAY GAMING không mặc định cửa hàng hoặc khách hàng chịu phí. Vui lòng [[liên hệ RUNWAY GAMING|pages/contact/index.html]] để được xác nhận trước khi gửi hàng.",
+   "s": "c",
+   "id": 35
+  },
+  {
+   "cat": "doi-tra",
+   "q": "Điều gì xảy ra nếu tôi gửi trả hàng mà chưa liên hệ cửa hàng?",
+   "a": "Bạn nên [[liên hệ RUNWAY GAMING|pages/contact/index.html]] trước để được xác nhận hướng xử lý và bên chịu phí vận chuyển.",
+   "s": "c",
+   "id": 36
+  },
+  {
+   "cat": "doi-tra",
+   "q": "Tôi có thể đổi sang sản phẩm khác thay vì hoàn tiền không?",
+   "a": "Việc đổi sang sản phẩm khác được xem xét theo từng trường hợp cụ thể. Vui lòng [[liên hệ RUNWAY GAMING|pages/contact/index.html]] để được xác nhận.",
+   "s": "c",
+   "id": 37
+  },
+  {
+   "cat": "doi-tra",
+   "q": "Nếu tôi quá thời hạn đổi trả thì sao?",
+   "a": "RUNWAY GAMING hỗ trợ đổi trả trong vòng 7 ngày kể từ khi nhận hàng. Nếu bạn cho rằng trường hợp của mình cần được xem xét, hãy [[liên hệ RUNWAY GAMING|pages/contact/index.html]].",
+   "s": "c",
+   "id": 38
+  },
+  {
+   "cat": "thanh-toan",
+   "q": "Tôi đặt hàng như thế nào?",
+   "a": "Bạn thêm sản phẩm vào giỏ hàng rồi sao chép đơn hàng rồi gửi cho RUNWAY GAMING, hoặc liên hệ trực tiếp qua hotline 0777798847, Messenger / Facebook “Trung Nguyễn”, email nomura905010@gmail.com, hoặc đến cửa hàng để mua trực tiếp.\nGiá cuối cùng, phí giao hàng và thông tin thanh toán được xác nhận qua tin nhắn trước khi đơn được gửi đi.",
+   "s": "c",
+   "id": 39
+  },
+  {
+   "cat": "thanh-toan",
+   "q": "RUNWAY GAMING chấp nhận những phương thức thanh toán nào?",
+   "a": "RUNWAY GAMING chấp nhận thanh toán bằng tiền mặt và chuyển khoản ngân hàng. Thanh toán khi nhận hàng (COD) có hỗ trợ tùy theo sản phẩm hoặc đơn hàng cụ thể. Xem [[Chính sách thanh toán|pages/payment-policy/index.html]].",
+   "s": "c",
+   "id": 40
+  },
+  {
+   "cat": "thanh-toan",
+   "q": "Tôi có thể thanh toán khi nhận hàng (COD) không?",
+   "a": "RUNWAY GAMING có hỗ trợ COD tùy theo sản phẩm hoặc đơn hàng cụ thể; COD không áp dụng mặc định cho tất cả đơn hàng. Vui lòng [[liên hệ RUNWAY GAMING|pages/contact/index.html]] để được xác nhận đơn hàng của bạn có áp dụng được hay không.",
+   "s": "c",
+   "id": 77
+  },
+  {
+   "cat": "thanh-toan",
+   "q": "Thông tin thanh toán của tôi trên website có an toàn không?",
+   "a": "Website không có bước thanh toán trực tuyến và không thu thập thông tin thẻ ngân hàng của bạn. Giỏ hàng chỉ dùng để chọn sản phẩm và gửi đơn cho cửa hàng.",
+   "s": "c",
+   "id": 41
+  },
+  {
+   "cat": "thanh-toan",
+   "q": "Tôi có thể đổi phương thức thanh toán sau khi đặt hàng không?",
+   "a": "Vui lòng [[liên hệ RUNWAY GAMING|pages/contact/index.html]] nếu bạn muốn thay đổi phương thức thanh toán để được xác nhận.",
+   "s": "c",
+   "id": 42
+  },
+  {
+   "cat": "thanh-toan",
+   "q": "Tôi đã chuyển tiền nhưng cửa hàng chưa xác nhận đơn hàng. Tôi nên làm gì?",
+   "a": "Hãy giữ lại biên lai chuyển khoản và [[liên hệ RUNWAY GAMING|pages/contact/index.html]] để được kiểm tra.",
+   "s": "c",
+   "id": 43
+  },
+  {
+   "cat": "thanh-toan",
+   "q": "Cửa hàng có hỗ trợ trả góp không?",
+   "a": "Hiện chưa có thông tin xác nhận về hình thức trả góp. Vui lòng [[liên hệ RUNWAY GAMING|pages/contact/index.html]] để được xác nhận.",
+   "s": "c",
+   "id": 44
+  },
+  {
+   "cat": "thanh-toan",
+   "q": "Tôi có thể thanh toán bằng nhiều phương thức cho cùng một đơn không?",
+   "a": "Vui lòng [[liên hệ RUNWAY GAMING|pages/contact/index.html]] để được xác nhận khi bạn muốn thanh toán một đơn hàng bằng nhiều phương thức.",
+   "s": "c",
+   "id": 45
+  },
+  {
+   "cat": "thanh-toan",
+   "q": "Giá hiển thị bằng đơn vị tiền tệ nào?",
+   "a": "Giá trên website hiển thị bằng đồng Việt Nam (₫). Các khoản phí khác (nếu có) sẽ được cửa hàng xác nhận khi gửi đơn.",
+   "s": "c",
+   "id": 46
+  },
+  {
+   "cat": "thanh-toan",
+   "q": "Vì sao ngân hàng của tôi từ chối hoặc đánh dấu giao dịch?",
+   "a": "Ngân hàng có thể chặn giao dịch vì lý do bảo mật. Bạn hãy liên hệ ngân hàng của mình để được hỗ trợ, hoặc [[liên hệ RUNWAY GAMING|pages/contact/index.html]] để trao đổi về cách thanh toán.",
+   "s": "c",
+   "id": 47
+  },
+  {
+   "cat": "bao-hanh",
+   "q": "Chính sách bảo hành của RUNWAY GAMING là gì?",
+   "a": "Chính sách bảo hành khác nhau tùy theo từng sản phẩm. Tùy sản phẩm, có thể gồm bảo hành từ nhà sản xuất và/hoặc bảo hành từ RUNWAY GAMING; không phải sản phẩm nào cũng có cả hai. Xem [[Chính sách bảo hành|pages/warranty/index.html]].",
+   "s": "c",
+   "id": 48
+  },
+  {
+   "cat": "bao-hanh",
+   "q": "Sản phẩm có được bảo hành không? Bảo hành bao lâu?",
+   "a": "Thời hạn bảo hành theo thông tin riêng của từng sản phẩm, không áp dụng một thời hạn chung. Vui lòng [[liên hệ RUNWAY GAMING|pages/contact/index.html]] để được xác nhận hình thức và thời hạn bảo hành của sản phẩm bạn quan tâm. Xem [[Chính sách bảo hành|pages/warranty/index.html]].",
+   "s": "c",
+   "id": 49
+  },
+  {
+   "cat": "bao-hanh",
+   "q": "Tôi yêu cầu bảo hành sản phẩm như thế nào?",
+   "a": "Hãy [[liên hệ RUNWAY GAMING|pages/contact/index.html]] và cung cấp thông tin sản phẩm hoặc đơn hàng cùng mô tả tình trạng cần bảo hành. Cách xử lý cụ thể được xác nhận theo từng sản phẩm và từng trường hợp.",
+   "s": "c",
+   "id": 50
+  },
+  {
+   "cat": "bao-hanh",
+   "q": "Bảo hành có bao gồm hao mòn, va đập, vào nước, lỗi phần mềm hoặc chuyển nhượng không?",
+   "a": "Phạm vi bảo hành, ví dụ lỗi do hao mòn, va đập, vào nước, lỗi phần mềm, chuyển nhượng cho người dùng khác hay sản phẩm thay thế, tùy theo từng sản phẩm và từng trường hợp cụ thể. Vui lòng [[liên hệ RUNWAY GAMING|pages/contact/index.html]] để được xác nhận. Về phần mềm cấu hình, xem [[Phần mềm & tài nguyên|pages/resources/index.html]].",
+   "s": "c",
+   "id": 51
+  },
+  {
+   "cat": "bao-hanh",
+   "q": "Yêu cầu bảo hành mất bao lâu để xử lý?",
+   "a": "Thời gian xử lý yêu cầu bảo hành tùy theo từng sản phẩm và từng trường hợp. Vui lòng [[liên hệ RUNWAY GAMING|pages/contact/index.html]] để được xác nhận.",
+   "s": "c",
+   "id": 54
+  },
+  {
+   "cat": "bao-hanh",
+   "q": "Tôi cần chuẩn bị bằng chứng gì khi yêu cầu bảo hành?",
+   "a": "Bạn nên giữ thông tin mua hàng và chuẩn bị ảnh hoặc video thể hiện tình trạng sản phẩm. Thông tin cần cung cấp cụ thể vui lòng [[liên hệ RUNWAY GAMING|pages/contact/index.html]] để được xác nhận.",
+   "s": "c",
+   "id": 55
+  },
+  {
+   "cat": "giam-gia",
+   "q": "Có ưu đãi cho sinh viên, quân nhân hoặc nhà giáo không?",
+   "a": "Thông tin này đang chờ cửa hàng xác nhận.",
+   "s": "p",
+   "id": 58
+  },
+  {
+   "cat": "giam-gia",
+   "q": "Có giảm giá vào các dịp lễ lớn hoặc sự kiện mua sắm không?",
+   "a": "Các chương trình ưu đãi được triển khai tùy từng thời điểm và dịp đặc biệt. Thông tin chương trình được thông báo trên Facebook chính thức của cửa hàng. Để biết ưu đãi hiện hành, hãy [[liên hệ RUNWAY GAMING|pages/contact/index.html]].",
+   "s": "c",
+   "id": 59
+  },
+  {
+   "cat": "giam-gia",
+   "q": "Tôi có thể dùng mã giảm giá cho sản phẩm đang giảm giá không?",
+   "a": "Ưu đãi có thể áp dụng đồng thời với một số sản phẩm, tùy điều kiện cụ thể. Để biết sản phẩm bạn quan tâm có áp dụng được hay không, hãy [[liên hệ RUNWAY GAMING|pages/contact/index.html]].",
+   "s": "c",
+   "id": 60
+  },
+  {
+   "cat": "giam-gia",
+   "q": "Vì sao ưu đãi giảm giá biến mất khi gửi đơn?",
+   "a": "Giá cuối cùng của đơn hàng, gồm các khoản phí liên quan, được xác nhận qua tin nhắn trước khi gửi hàng. Nếu ưu đãi bạn thấy không còn trong đơn, hãy [[liên hệ RUNWAY GAMING|pages/contact/index.html]] để được kiểm tra.",
+   "s": "c",
+   "id": 61
+  },
+  {
+   "cat": "giam-gia",
+   "q": "Tôi đã đăng ký nhưng chưa nhận được mã giảm giá. Tôi nên làm gì?",
+   "a": "RUNWAY GAMING hiện đang phát triển thêm các chương trình dịch vụ và quà tặng mã ưu đãi dành cho khách hàng. Website hiện chưa có chương trình tặng mã khi đăng ký; để biết ưu đãi hiện hành, hãy [[liên hệ RUNWAY GAMING|pages/contact/index.html]].",
+   "s": "c",
+   "id": 62
+  },
+  {
+   "cat": "dang-ky",
+   "q": "Tôi có cần tạo tài khoản để mua hàng không?",
+   "a": "Không. Website hiện chưa có tài khoản khách hàng. Bạn thêm sản phẩm vào giỏ (giỏ hàng được lưu trên trình duyệt của bạn) rồi gửi đơn hoặc [[liên hệ cửa hàng|pages/contact/index.html]].",
+   "s": "c",
+   "id": 63
+  },
+  {
+   "cat": "dang-ky",
+   "q": "Đăng ký nhận tin có khiến tôi nhận email thường xuyên không?",
+   "a": "Website hiện chưa có biểu mẫu đăng ký nhận tin, nên bạn không bị nhận email quảng cáo từ website này.",
+   "s": "c",
+   "id": 64
+  },
+  {
+   "cat": "dang-ky",
+   "q": "Tôi có thể đăng ký lại sau khi hủy đăng ký không?",
+   "a": "Hiện chưa có tính năng đăng ký nhận tin để hủy hoặc đăng ký lại. Khi cửa hàng mở tính năng này, hướng dẫn sẽ được cập nhật tại đây.",
+   "s": "c",
+   "id": 65
+  },
+  {
+   "cat": "dang-ky",
+   "q": "Vì sao tôi không nhận được email từ cửa hàng?",
+   "a": "Hãy kiểm tra thư rác (spam) và mục quảng cáo. Nếu vẫn không thấy, hãy [[liên hệ cửa hàng|pages/contact/index.html]] để xác nhận lại địa chỉ email. Cách cửa hàng gửi email xác nhận đơn đang chờ xác nhận.",
+   "s": "p",
+   "id": 66
+  },
+  {
+   "cat": "bao-mat",
+   "q": "Thông tin cá nhân của tôi có an toàn khi mua sắm trên website không?",
+   "a": "RUNWAY GAMING tôn trọng quyền riêng tư và bảo mật thông tin khách hàng. Thông tin được thu thập và sử dụng trong phạm vi cần thiết để tư vấn, xác nhận và giao hàng, đồng thời áp dụng các biện pháp phù hợp để hạn chế việc truy cập, sử dụng hoặc tiết lộ trái phép. Giỏ hàng trên website chỉ lưu trên trình duyệt của bạn và website không có bước thanh toán trực tuyến.",
+   "s": "c",
+   "id": 67
+  },
+  {
+   "cat": "bao-mat",
+   "q": "Cửa hàng có chia sẻ thông tin của tôi với bên thứ ba không?",
+   "a": "Một số thông tin cần thiết có thể được chia sẻ với đơn vị vận chuyển để phục vụ việc giao đơn. RUNWAY GAMING không bán thông tin cá nhân của khách hàng cho bên thứ ba.",
+   "s": "c",
+   "id": 68
+  },
+  {
+   "cat": "bao-mat",
+   "q": "Cửa hàng lưu giữ thông tin cá nhân của tôi trong bao lâu?",
+   "a": "Thông tin đơn hàng được lưu giữ kể từ khi khách nhận hàng, trong khoảng thời gian cần thiết tùy theo mục đích quản lý và hỗ trợ sau bán. RUNWAY GAMING chưa công bố một mốc thời gian cụ thể; nếu cần biết thêm, hãy [[liên hệ RUNWAY GAMING|pages/contact/index.html]].",
+   "s": "c",
+   "id": 69
+  },
+  {
+   "cat": "bao-mat",
+   "q": "Tôi có thể yêu cầu xóa dữ liệu cá nhân của mình không?",
+   "a": "Bạn có thể [[liên hệ cửa hàng|pages/contact/index.html]] để gửi yêu cầu. Quy trình và thời hạn xử lý đang chờ cửa hàng xác nhận.",
+   "s": "p",
+   "id": 70
+  },
+  {
+   "cat": "bao-mat",
+   "q": "Cửa hàng có lưu thông tin thẻ tín dụng của tôi không?",
+   "a": "Không. Website không có bước thanh toán trực tuyến và không thu thập hay lưu thông tin thẻ ngân hàng.",
+   "s": "c",
+   "id": 71
+  },
+  {
+   "cat": "khac",
+   "q": "Tôi có thể liên hệ cửa hàng bằng cách nào?",
+   "a": "Bạn có thể liên hệ RUNWAY GAMING qua:\nHotline: 0777798847\nMessenger / Facebook: Trung Nguyễn\nEmail: {EMAIL}\nHoặc gửi tin nhắn qua trang [[Liên hệ|pages/contact/index.html]], hay ghé cửa hàng.\nGiờ mở cửa của cửa hàng: {HOURS} ({HOURS_NOTE}).\nĐịa chỉ: {ADDRESS}.",
+   "s": "c",
+   "id": 72
+  },
+  {
+   "cat": "khac",
+   "q": "Khi nào tôi nhận được phản hồi từ RUNWAY GAMING?",
+   "a": "RUNWAY GAMING hỗ trợ khách hàng qua tin nhắn 24/7. RUNWAY GAMING sẽ phản hồi sớm nhất có thể nhưng không cam kết phản hồi ngay lập tức. Xem [[Hỗ trợ khách hàng|pages/support-policy/index.html]].",
+   "s": "c",
+   "id": 73
+  },
+  {
+   "cat": "khac",
+   "q": "Có hướng dẫn sử dụng sản phẩm không?",
+   "a": "Website chưa có trang hướng dẫn sử dụng riêng cho từng sản phẩm. Phần mềm cấu hình và driver có nguồn chính thức được tổng hợp tại [[Phần mềm & tài nguyên|pages/resources/index.html]]. Bạn cũng có thể hỏi cửa hàng khi mua.",
+   "s": "c",
+   "id": 74
+  },
+  {
+   "cat": "khac",
+   "q": "Vì sao sản phẩm đôi khi hết hàng?",
+   "a": "Tình trạng hàng có thể thay đổi theo từng thời điểm và từng sản phẩm. RUNWAY GAMING hỗ trợ trao đổi và đặt trước một số sản phẩm tùy tình trạng hàng hóa. Hãy [[liên hệ RUNWAY GAMING|pages/contact/index.html]] để hỏi tình trạng sản phẩm bạn quan tâm.",
+   "s": "c",
+   "id": 75
+  },
+  {
+   "cat": "giao-hang",
+   "q": "Tôi có được kiểm tra hàng khi nhận không?",
+   "a": "RUNWAY GAMING chưa công bố quy định riêng về việc kiểm tra hàng tại thời điểm nhận. Nếu bạn muốn biết rõ trước khi nhận hàng, vui lòng [[liên hệ RUNWAY GAMING|pages/contact/index.html]] để được xác nhận. Xem [[Chính sách vận chuyển và nhận hàng|pages/shipping-policy/index.html]].",
+   "s": "c",
+   "id": 76
+  },
+  {
+   "cat": "don-hang",
+   "q": "Tôi có thể đặt trước sản phẩm không?",
+   "a": "Có. RUNWAY GAMING hỗ trợ trao đổi và đặt trước một số sản phẩm tùy tình trạng hàng hóa. Nếu muốn xem hình ảnh thực tế hoặc tìm hiểu chi tiết hơn, bạn có thể nhắn tin qua Facebook chính thức của cửa hàng. RUNWAY GAMING sẽ cung cấp hình ảnh, thông tin và xác nhận tình trạng sản phẩm trước khi thống nhất đơn đặt hàng.",
+   "s": "c",
+   "id": 78
+  },
+  {
+   "cat": "bao-hanh",
+   "q": "Muốn hỏi về bảo hành, đổi trả hoặc vấn đề sau khi nhận hàng thì liên hệ ở đâu?",
+   "a": "Vui lòng liên hệ trực tiếp qua Facebook “Trung Nguyễn”, kèm thông tin đơn hàng và mô tả tình trạng sản phẩm để RUNWAY GAMING kiểm tra và hỗ trợ theo từng trường hợp cụ thể. Xem [[Chính sách bảo hành|pages/warranty/index.html]] và [[Chính sách đổi trả và hoàn tiền|pages/return-policy/index.html]].",
+   "s": "c",
+   "id": 79
+  },
+  {
+   "cat": "san-pham",
+   "q": "Làm sao để xem hình ảnh thực tế và được tư vấn chi tiết về sản phẩm?",
+   "a": "Bạn có thể nhắn tin qua Facebook chính thức Trung Nguyễn hoặc hotline 0777798847. RUNWAY GAMING sẽ hỗ trợ cung cấp hình ảnh, thông tin chi tiết và xác nhận tình trạng sản phẩm. Bạn cũng có thể ghé cửa hàng để xem sản phẩm thật.",
+   "s": "c",
+   "id": 80
+  },
+  {
+   "cat": "thanh-toan",
+   "q": "Giá cuối cùng và phí vận chuyển được xác nhận như thế nào?",
+   "a": "Giá cuối cùng của đơn hàng, bao gồm các khoản phí liên quan, được thống nhất qua tin nhắn trước khi RUNWAY GAMING xác nhận đơn và gửi hàng. Phí vận chuyển phụ thuộc khu vực nhận hàng và đơn vị vận chuyển; bạn chỉ cần cung cấp địa chỉ nhận hàng để được tư vấn cụ thể.",
+   "s": "c",
+   "id": 81
+  },
+  {
+   "cat": "thanh-toan",
+   "q": "RUNWAY GAMING có giao hàng toàn quốc và hỗ trợ COD không?",
+   "a": "Có. RUNWAY GAMING hỗ trợ giao hàng toàn quốc. COD (thanh toán khi nhận hàng) được hỗ trợ tùy theo sản phẩm hoặc đơn hàng cụ thể. Phương thức vận chuyển, phí ship và thông tin thanh toán được trao đổi và xác nhận trước khi đơn được gửi đi.",
+   "s": "c",
+   "id": 82
+  },
+  {
+   "cat": "giam-gia",
+   "q": "RUNWAY GAMING có những ưu đãi nào?",
+   "a": "Các chương trình ưu đãi được triển khai tùy từng thời điểm và dịp đặc biệt, và được thông báo trên Facebook chính thức của cửa hàng. Ưu đãi có thể áp dụng đồng thời với một số sản phẩm, tùy điều kiện cụ thể. Để biết ưu đãi hiện hành, hãy [[liên hệ RUNWAY GAMING|pages/contact/index.html]].",
+   "s": "c",
+   "id": 83
+  }
+ ]
+}

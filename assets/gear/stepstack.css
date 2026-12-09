@@ -1,0 +1,106 @@
+/* "Tại sao bạn nên chọn Runway Gaming?" – hiệu ứng Step Stack (dựng lại bằng CSS + JS thuần).
+   Mọi class đều bắt đầu bằng "rgss", mọi biến đều bắt đầu bằng "--rgss-", không đụng tới phần còn lại của website.
+   Đổi màu nhấn: sửa --rgss-accent. Font dùng lại --gear-font của website.
+   Chế độ "stack" (cuộn có hiệu ứng) chỉ bật khi JS thêm class .is-stack; nếu không có JS hoặc người dùng bật
+   prefers-reduced-motion thì hiển thị dạng lưới 4 thẻ tĩnh. */
+
+.rgss {
+  --rgss-accent: #e5231f;
+  --rgss-accent-ink: #ffffff;
+  --rgss-ink: #0e0e0e;
+  --rgss-mute: #70707a;
+  --rgss-radius: 22px;
+  --rgss-len: 4.8;
+  /* màu mặc định của mặt thẻ; bản "tô ánh sáng" (.rgss__f1) ghi đè các biến này, nên đừng khai báo lại chúng trên .rgss__card */
+  --step-bg: #fff; --step-ink: var(--rgss-ink); --step-mute: var(--rgss-mute); --step-accent: var(--rgss-accent);
+  --step-track: rgba(14, 14, 14, .1); --step-line: rgba(14, 14, 14, .09);
+  position: relative;
+  width: 100%;
+  background: #f5f5f3;
+  color: var(--rgss-ink);
+  font-family: var(--gear-font, "Inter Gear", Inter, system-ui, sans-serif);
+}
+.rgss *, .rgss *::before, .rgss *::after { box-sizing: border-box; }
+
+.rgss__sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ------------------------------------------------------------------ nội dung 1 thẻ (dùng cho cả stack và lưới tĩnh) */
+.rgss__card {
+  position: relative; width: 100%; height: 100%; container-type: size;
+  background: var(--step-bg); color: var(--step-ink);
+  box-shadow: inset 0 0 0 1px var(--step-line);
+}
+/* container-type nằm ở .rgss__card; padding bằng cqw phải ở lớp con, nếu không cqw sẽ tính theo container tổ tiên */
+.rgss__in { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 9cqw 8cqw 8cqw; }
+.rgss__card--plain { background: linear-gradient(180deg, #fff 55%, #f7f7f5); }
+.rgss__num { font-size: 26cqw; line-height: .8; font-weight: 400; letter-spacing: -.07em; color: var(--step-accent); font-variant-numeric: tabular-nums; }
+.rgss__kick { margin-top: auto; font-size: 3.3cqw; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--step-mute); }
+.rgss__ct { margin-top: 2.2cqw; font-size: 8cqw; line-height: 1.06; font-weight: 600; letter-spacing: -.035em; color: var(--step-ink); }
+.rgss__cd { margin-top: 2.6cqw; font-size: 4.3cqw; line-height: 1.4; color: var(--step-mute); }
+.rgss__bars { display: flex; gap: 1.6cqw; margin-top: 6cqw; }
+.rgss__bars i { display: block; flex: 1; height: 1.1cqw; border-radius: 99px; background: var(--step-track); }
+.rgss__bars i.on { background: var(--step-accent); }
+
+/* ------------------------------------------------------------------ chế độ lưới tĩnh (mặc định) */
+.rgss__pane { position: relative; padding: clamp(56px, 8vw, 120px) clamp(16px, 4vw, 56px); }
+.rgss__bg, .rgss__marq, .rgss__deck { display: none; }
+.rgss__title { margin: 0 auto clamp(28px, 4vw, 56px); max-width: 1240px; font-size: clamp(28px, 4.2vw, 64px); line-height: 1.04; font-weight: 600; letter-spacing: -.035em; }
+.rgss__list { list-style: none; margin: 0 auto; padding: 0; max-width: 1240px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.rgss__item { aspect-ratio: 1 / 1.1; border-radius: var(--rgss-radius); overflow: hidden; box-shadow: 0 18px 40px -26px rgba(14, 14, 14, .3); }
+
+/* ------------------------------------------------------------------ chế độ stack (JS bật) */
+.rgss.is-stack { height: calc(var(--rgss-len) * var(--rgss-vh, 100svh)); background: transparent; }
+.rgss.is-stack .rgss__pane {
+  position: sticky; top: 0; height: var(--rgss-vh, 100svh); padding: 0; overflow: hidden; contain: layout paint;
+  background: linear-gradient(180deg, #f9f9f7 0%, #efefec 100%);
+}
+.rgss.is-stack .rgss__bg, .rgss.is-stack .rgss__marq, .rgss.is-stack .rgss__deck { display: block; }
+
+.rgss.is-stack .rgss__title, .rgss.is-stack .rgss__list { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; display: block; max-width: none; }
+
+.rgss__bg { position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(55% 60% at 50% 100%, rgba(229, 35, 31, .13), rgba(229, 35, 31, .04) 55%, transparent 80%),
+    radial-gradient(40% 40% at 50% 0%, rgba(255, 255, 255, .9), transparent 80%); }
+
+.rgss__marq { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); overflow: hidden; pointer-events: none; }
+.rgss__band { display: flex; width: max-content; white-space: nowrap; will-change: transform;
+  font-size: clamp(4.5rem, 12vw, 12rem); line-height: 1; font-weight: 500; letter-spacing: -.05em; color: rgba(14, 14, 14, .9); }
+.rgss__band > span { display: flex; flex: none; align-items: center; }
+.rgss__band i { display: inline-block; margin: 0 .35em; width: .16em; height: .16em; border-radius: 50%; background: var(--rgss-accent); }
+
+.rgss__deck { position: absolute; top: 50%; left: 50%; width: 0; height: 0; pointer-events: none; perspective-origin: 0 0; }
+.rgss__step { position: absolute; top: 0; left: 0; visibility: hidden; transform-origin: 50% 0%; transform-style: preserve-3d; will-change: transform; }
+.rgss__stack { position: absolute; inset: 0; transform-style: preserve-3d; }
+.rgss__flat { position: absolute; inset: 0; overflow: hidden; visibility: hidden; border-radius: var(--rgss-radius);
+  box-shadow: 0 30px 60px -30px rgba(14, 14, 14, .4), 0 0 0 1px rgba(14, 14, 14, .06); }
+.rgss__s { position: absolute; left: 0; width: 100%; transform-origin: 50% 100%; transform-style: preserve-3d; }
+.rgss__clip { position: absolute; left: 0; width: 100%; overflow: hidden; border-radius: var(--rgss-radius); }
+
+/* mặt thẻ: bản thường, bản tô ánh sáng xanh (mặt nạ mềm), bóng phần uốn, và độ tối của thẻ nằm dưới */
+.rgss__f0, .rgss__f1, .rgss__sh, .rgss__dm { position: absolute; inset: 0; }
+.rgss__f1 {
+  --step-bg: var(--rgss-accent); --step-ink: var(--rgss-accent-ink);
+  --step-mute: color-mix(in srgb, var(--rgss-accent-ink) 74%, transparent);
+  --step-accent: var(--rgss-accent-ink);
+  --step-track: color-mix(in srgb, var(--rgss-accent-ink) 28%, transparent);
+  --step-line: rgba(255, 255, 255, .22);
+  -webkit-mask-image: radial-gradient(circle at 50% 0%, #000 calc(var(--fill) * 130% - 22%), transparent calc(var(--fill) * 130% - 4%));
+          mask-image: radial-gradient(circle at 50% 0%, #000 calc(var(--fill) * 130% - 22%), transparent calc(var(--fill) * 130% - 4%));
+}
+.rgss__f1 .rgss__card--plain { background: var(--step-bg); }
+.rgss__sh { pointer-events: none; background: linear-gradient(0deg, transparent 35%, #140c0b); opacity: var(--sh); }
+.rgss__dm { pointer-events: none; background: #140c0b; opacity: var(--dim); }
+
+.rgss__links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px clamp(16px, 3vw, 36px); margin: clamp(24px, 3vw, 40px) 0 0; padding: 0 16px; }
+.rgss.is-stack .rgss__links { position: absolute; left: 0; right: 0; bottom: clamp(16px, 4vh, 40px); z-index: 2; margin: 0; }
+.rgss__links a { color: var(--rgss-ink); font-size: 14px; font-weight: 600; text-decoration: none; padding-bottom: 2px; border-bottom: 1px solid rgba(14, 14, 14, .35); transition: border-color .25s, color .25s; }
+.rgss__links a:hover, .rgss__links a:focus-visible { color: var(--rgss-accent); border-color: var(--rgss-accent); }
+.rgss__links a:focus-visible { outline: 2px solid var(--rgss-accent); outline-offset: 4px; }
+
+@media (max-width: 1023px) { .rgss { --rgss-len: 4.4; } }
+@media (max-width: 639px) {
+  .rgss { --rgss-len: 4.1; --rgss-radius: 18px; }
+  .rgss__band { font-size: clamp(3.6rem, 18vw, 6rem); }
+  .rgss__item { aspect-ratio: 1 / 1.05; }
+}

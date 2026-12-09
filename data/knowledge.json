@@ -1,0 +1,942 @@
+{
+ "_huong_dan": "Kho kiến thức chuyên môn của trợ lý GEAR RUNWAY. Sửa file này rồi chạy: python3 tools/build_advisor.py (sinh assets/gear/advisor-kb.js). Đây là KIẾN THỨC NỀN (giải thích khái niệm), KHÔNG phải thông số sản phẩm: thông số sản phẩm chỉ lấy từ data/catalog.json. Mỗi khái niệm: id, cat, title, req (mọi nhóm regex phải khớp, văn bản đã bỏ dấu + chữ thường), t (regex cộng điểm), a (trả lời ngắn), pts (ý chính), tr (đánh đổi / lưu ý), attach (cách gắn sản phẩm trong catalog), chips (câu hỏi gợi ý tiếp). Không dùng dấu nháy kép trong nội dung.",
+ "source_status": {
+  "spec": "Verified specification: đã đối chiếu độc lập. Hiện CHƯA có sản phẩm nào đạt mức này.",
+  "mfr": "Manufacturer information: thông số do hãng/cửa hàng công bố, lấy từ catalog, chưa kiểm chứng độc lập.",
+  "review": "Independent review: có đánh giá/đo đạc độc lập. Hiện CHƯA có dữ liệu.",
+  "community": "Community feedback: phản hồi cộng đồng. Hiện CHƯA có dữ liệu.",
+  "inf": "AI inference: suy luận từ thông số, luôn gắn nhãn (suy luận), không phải dữ kiện.",
+  "unk": "Unknown: chưa có dữ liệu."
+ },
+ "concepts": [
+  {
+   "id": "kb-rapid-trigger",
+   "cat": "keyboard",
+   "title": "Rapid Trigger (RT)",
+   "req": [
+    "rapid trigger|\\brt\\b|rapid"
+   ],
+   "t": [
+    "valorant",
+    "cs2|csgo|counter",
+    "co can",
+    "tac dung",
+    "huu ich"
+   ],
+   "a": "Rapid Trigger (RT) làm phím reset ngay khi bạn nhả lên một đoạn rất ngắn (ví dụ khoảng 0,1–0,3mm) rồi kích hoạt lại khi nhấn xuống một đoạn ngắn, thay vì phải nhả qua một reset point cố định. Nhờ vậy phím nhận nhả/nhấn nhanh và gọn hơn về mặt tín hiệu.",
+   "pts": [
+    "Lợi ích thực tế nhất là counter-strafe trong Valorant/CS2: nhả A/D rồi bấm hướng ngược lại để dừng người nhanh và nhất quán hơn.",
+    "Không phải tính năng thần kỳ: RT không làm aim hay game sense tốt lên. Người mới thường tiến bộ nhiều hơn nhờ chỉnh sens, crosshair placement và luyện nhịp counter-strafe đúng.",
+    "Không phải lúc nào cũng cần: chơi MOBA, MMO hoặc chủ yếu gõ văn bản gần như không hưởng lợi từ RT.",
+    "RT quá nhạy có thể gây nhấn đúp hoặc nhấn ngoài ý muốn khi tay đặt nhẹ/rung, và làm gõ văn bản dễ sai. Nên bắt đầu ở mức vừa (tham khảo khoảng 0,2–0,4mm) rồi giảm dần khi quen.",
+    "Cần bàn phím Hall Effect / magnetic mới có RT đúng nghĩa; bàn phím cơ thông thường không có."
+   ],
+   "tr": "Một số game hoặc giải đấu có quy định riêng về SOCD/Snap Tap và các cơ chế tương tự; nếu thi đấu, hãy kiểm tra luật giải trước.",
+   "attach": "kb-hall",
+   "chips": [
+    {
+     "l": "Cách chỉnh actuation và reset",
+     "q": "nên chỉnh actuation và reset point thế nào"
+    },
+    {
+     "l": "Người mới có cần Hall Effect không?",
+     "q": "người mới có cần bàn phím Hall Effect không"
+    },
+    {
+     "l": "Polling rate 8000Hz có cần không?",
+     "q": "polling rate 8000Hz có thực sự cần thiết"
+    }
+   ]
+  },
+  {
+   "id": "kb-actuation-settings",
+   "cat": "keyboard",
+   "title": "Actuation, Reset Point, Deadzone, Calibration",
+   "req": [
+    "actuation|reset point|\\breset\\b|dead ?zone|calibrat|hieu chuan|diem kich hoat|do nhay rt"
+   ],
+   "t": [
+    "chinh",
+    "thiet lap|cai dat|setup",
+    "nen"
+   ],
+   "a": "Bốn thông số chính của bàn phím từ tính: Actuation Point (nhấn tới đâu thì phím được tính là nhận), Reset Point hoặc độ nhạy Rapid Trigger (nhả bao nhiêu thì phím tắt), Deadzone (vùng đầu/cuối hành trình bị bỏ qua để tránh nhiễu) và Calibration (hiệu chuẩn lại cảm biến). Các số dưới đây chỉ là điểm khởi đầu tham khảo, không phải chuẩn.",
+   "pts": [
+    "Chơi FPS: actuation khoảng 0,8–1,5mm, độ nhạy RT khoảng 0,2–0,4mm cho cả nhấn và nhả; giảm dần khi tay quen.",
+    "Gõ văn bản: actuation khoảng 1,5–2,0mm, tắt RT hoặc để độ nhạy lớn hơn (từ khoảng 0,5mm) để tránh gõ đúp.",
+    "Phím dễ chạm nhầm (Shift, Ctrl, phím kỹ năng): đặt sâu hơn các phím di chuyển.",
+    "Deadzone: nên giữ mặc định của hãng; chỉ chỉnh khi thấy phím tự nhận (nhấn ma) hoặc không nhận ở đầu/cuối hành trình. Calibrate lại sau khi đổi switch hoặc cập nhật firmware.",
+    "Nhiều phần mềm cho lưu profile riêng (game / gõ văn bản) để đổi nhanh."
+   ],
+   "tr": "Giá trị tối ưu phụ thuộc cảm giác từng người và từng bàn phím. Hãy thử trong chế độ tập trước khi vào trận xếp hạng.",
+   "attach": "kb-hall",
+   "chips": [
+    {
+     "l": "Rapid Trigger là gì?",
+     "q": "Rapid Trigger thực sự có tác dụng gì"
+    },
+    {
+     "l": "DKS, SOCD là gì?",
+     "q": "DKS và SOCD Snap Tap là gì"
+    }
+   ]
+  },
+  {
+   "id": "kb-dks-socd",
+   "cat": "keyboard",
+   "title": "DKS, Multi-point Trigger, SOCD / Snap Tap",
+   "req": [
+    "dks|dynamic keystroke|multi.?point|multiple action|socd|snap ?tap|multi action"
+   ],
+   "t": [],
+   "a": "DKS / Multi-point Trigger cho một phím tạo nhiều hành động tại các điểm khác nhau của hành trình (nhấn nửa, nhấn sâu, nhả...). SOCD xử lý khi hai hướng đối nhau (A+D) được giữ cùng lúc: bàn phím tự quyết (ví dụ ưu tiên phím bấm sau) thay vì để game xử lý.",
+   "pts": [
+    "DKS/MT hữu ích cho macro, bind kỹ năng hoặc người thích tinh chỉnh sâu; đa số người chơi không cần.",
+    "Snap Tap và các cơ chế tương tự là kiểu xử lý SOCD; mức chấp nhận khác nhau tuỳ game và giải đấu.",
+    "Lợi thế cạnh tranh của SOCD còn gây tranh cãi; chỉ nên dùng ở nơi quy định cho phép."
+   ],
+   "tr": "Thông tin trong mục này là giải thích chung. Hãy kiểm tra luật của game/giải bạn tham gia.",
+   "attach": "kb-hall",
+   "chips": [
+    {
+     "l": "Rapid Trigger là gì?",
+     "q": "Rapid Trigger thực sự có tác dụng gì"
+    }
+   ]
+  },
+  {
+   "id": "kb-polling-8k",
+   "cat": "keyboard",
+   "title": "Polling rate 8000Hz",
+   "req": [
+    "polling|\\b8k\\b|\\b8000 ?(hz)?\\b|scan rate|\\b1000 ?hz|\\b4000 ?hz"
+   ],
+   "t": [
+    "can thiet",
+    "co can",
+    "thuc su",
+    "hon",
+    "nhanh",
+    "do tre",
+    "latency"
+   ],
+   "a": "Polling rate là tần suất thiết bị gửi báo cáo về máy tính (1000Hz là mỗi 1ms, 8000Hz là mỗi 0,125ms). Nó khác scan rate (tần suất bàn phím quét trạng thái phím) và khác độ trễ thực tế (tổng của quét phím, xử lý firmware, kết nối, hệ điều hành, game và màn hình).",
+   "pts": [
+    "Từ 1000Hz lên 8000Hz chỉ rút ngắn khâu báo cáo USB (dưới 1ms); phần còn lại của chuỗi độ trễ không đổi nên khác biệt cảm nhận thường nhỏ và tuỳ người.",
+    "Không thể kết luận bàn phím 8000Hz chắc chắn nhanh hơn bàn phím 1000Hz trong mọi tình huống: còn phải xem scan rate, firmware, cách đo và máy chơi.",
+    "Với chuột, 4000–8000Hz có thể làm đường di chuyển mượt hơn khi DPI cao và màn hình tần số quét cao; đổi lại tốn CPU hơn, có thể tụt khung ở máy yếu hoặc một số game.",
+    "Điều kiện thường gặp: cắm cổng USB trực tiếp (không qua hub) và receiver/dongle phải hỗ trợ (một số mẫu trong catalog ghi rõ «tùy receiver»).",
+    "Với phần lớn người chơi, 1000Hz là đủ. Hãy ưu tiên form, trọng lượng, switch và cảm giác trước con số polling."
+   ],
+   "tr": "Nếu ngân sách hạn chế, không nên trả thêm chỉ vì con số polling rate cao.",
+   "attach": "kb-polling",
+   "chips": [
+    {
+     "l": "Rapid Trigger có cần không?",
+     "q": "mình chơi Valorant có cần Rapid Trigger không"
+    },
+    {
+     "l": "Hall Effect khác cơ thường?",
+     "q": "Hall Effect khác bàn phím cơ thường ở điểm nào"
+    }
+   ]
+  },
+  {
+   "id": "kb-hall-vs-mech",
+   "cat": "keyboard",
+   "title": "Hall Effect khác bàn phím cơ thường",
+   "req": [
+    "hall|tu tinh|magnetic|tu tinh"
+   ],
+   "t": [
+    "khac",
+    "so voi",
+    "khac biet",
+    "diem nao",
+    "\\bvs\\b",
+    "hon"
+   ],
+   "a": "Switch cơ thông thường báo «có nhấn» khi hai tiếp điểm chạm nhau ở một điểm cố định. Switch Hall Effect gắn nam châm và dùng cảm biến đo khoảng cách liên tục, nên bàn phím biết phím đang ở sâu bao nhiêu (tín hiệu analog). Đây là hai cơ chế khác nhau, không nên đánh đồng.",
+   "pts": [
+    "Chỉnh được điểm kích hoạt (actuation) theo từng phím, thường từ vài phần mười mm đến hơn 3mm tuỳ mẫu.",
+    "Có thêm Rapid Trigger, Dynamic Keystroke, Multi-point Trigger, SOCD: những tính năng cần tín hiệu analog.",
+    "Không có tiếp điểm kim loại cọ vào nhau nên hãng thường công bố độ bền cao; catalog chưa có dữ liệu độc lập để xác nhận.",
+    "Đánh đổi: thường chỉ có dây, lựa chọn switch/hot-swap bị giới hạn trong cùng hệ từ tính, cần calibrate và phần mềm/web driver.",
+    "Cảm giác gõ vẫn do cấu trúc quyết định (plate, foam, keycap); nhiều mẫu từ tính dùng switch kiểu linear nên gõ khác bàn phím tactile."
+   ],
+   "tr": "Hall Effect hợp chơi cạnh tranh và thích tinh chỉnh. Nếu chủ yếu gõ văn bản hoặc cần không dây, bàn phím cơ thông thường có thể hợp hơn ở cùng tầm giá.",
+   "attach": "kb-hall-both",
+   "chips": [
+    {
+     "l": "Rapid Trigger có cần không?",
+     "q": "mình chơi Valorant có cần Rapid Trigger không"
+    },
+    {
+     "l": "Người mới có cần HE không?",
+     "q": "người mới có cần bàn phím Hall Effect không"
+    },
+    {
+     "l": "Gõ văn bản với bàn phím từ tính",
+     "q": "bàn phím từ tính có phù hợp để gõ văn bản không"
+    }
+   ],
+   "min": 1
+  },
+  {
+   "id": "kb-hall-need",
+   "cat": "keyboard",
+   "title": "Có nên mua bàn phím Hall Effect?",
+   "req": [
+    "hall|tu tinh|magnetic|\\bhe\\b"
+   ],
+   "t": [
+    "co nen",
+    "co can",
+    "nguoi moi",
+    "moi choi",
+    "ngan sach",
+    "trieu",
+    "\\d+ ?k\\b",
+    "nen mua",
+    "dang tien"
+   ],
+   "a": "Không bắt buộc. Hall Effect hữu ích nhất khi bạn chơi FPS cạnh tranh (Valorant/CS2) và thích tinh chỉnh. Người mới hoàn toàn thường tiến bộ nhiều hơn nhờ luyện aim, sens và counter-strafe trước khi trông chờ vào phần cứng.",
+   "pts": [
+    "Nên cân nhắc HE nếu: chơi FPS cạnh tranh, dùng có dây ổn, muốn chỉnh actuation/RT. Catalog hiện có vài mẫu HE ở các tầm giá khác nhau.",
+    "Bàn phím cơ thường hợp hơn nếu: gõ văn bản nhiều, cần không dây, muốn tự đổi switch/keycap hoặc coi trọng âm thanh gõ.",
+    "Cùng tầm giá, mẫu HE thường mạnh về tính năng nhưng cấu trúc/âm gõ không phải điểm mạnh nhất; bàn phím cơ 75% gasket thường mạnh về cảm giác gõ và không dây nhưng không có RT. Đây là nhận xét chung, không áp dụng cho mọi mẫu.",
+    "Ngân sách chỉ khoảng 1 triệu cho cả bộ thì nên cân nhắc thứ tự ưu tiên: chuột, bề mặt di chuột và âm thanh cũng ảnh hưởng không kém bàn phím."
+   ],
+   "tr": "Câu trả lời đúng phụ thuộc vào game bạn chơi, việc có gõ văn bản nhiều không và có cần không dây không.",
+   "attach": "kb-hall-both",
+   "chips": [
+    {
+     "l": "Rapid Trigger là gì?",
+     "q": "Rapid Trigger thực sự có tác dụng gì"
+    },
+    {
+     "l": "Build bộ gear cho Valorant",
+     "q": "build bộ gear chơi Valorant"
+    }
+   ],
+   "min": 1
+  },
+  {
+   "id": "kb-magnetic-typing",
+   "cat": "keyboard",
+   "title": "Bàn phím từ tính để gõ văn bản",
+   "req": [
+    "hall|tu tinh|magnetic|rapid trigger"
+   ],
+   "t": [
+    "go van ban|go nhieu|danh may|van phong|lam viec|soan thao"
+   ],
+   "a": "Dùng được nếu chỉnh đúng: đặt actuation sâu hơn (khoảng 1,5–2mm) và tắt hoặc giảm độ nhạy RT khi gõ để tránh gõ đúp. Cảm giác và âm thanh gõ phụ thuộc cấu trúc bàn phím nhiều hơn là việc nó có từ tính hay không.",
+   "pts": [
+    "Nhiều mẫu từ tính dùng switch kiểu linear nên không có nấc phản hồi như tactile; người quen gõ tactile có thể cần thời gian làm quen.",
+    "Nên dùng profile riêng cho gõ văn bản (RT tắt, actuation sâu) và profile cho game.",
+    "Foam, plate và keycap quyết định phần lớn âm gõ; kiểm tra catalog xem mẫu bạn quan tâm có thông tin cấu trúc hay chưa."
+   ],
+   "tr": "Nếu gõ văn bản là việc chính và bạn không cần RT, bàn phím cơ thông thường thường đơn giản và dễ chọn đúng gu hơn.",
+   "attach": "kb-typing",
+   "chips": [
+    {
+     "l": "Chọn switch để gõ và chơi game",
+     "q": "mình vừa chơi game vừa gõ văn bản nên chọn switch nào"
+    }
+   ],
+   "min": 1
+  },
+  {
+   "id": "kb-layout",
+   "cat": "keyboard",
+   "title": "Form factor và layout",
+   "req": [
+    "\\b(60|65|68|75|80|96|100)\\s*%|ban phim (60|65|68|75|80|96|100)(?!\\d)|\\b(60|65|68|75|80)\\s*(va|vs|hay|voi)\\s*(60|65|68|75|80)(?!\\d)|\\btkl\\b|full ?size|fullsize|\\b1800\\b|\\blayout\\b|ban phim (nho|gon)"
+   ],
+   "t": [
+    "khac",
+    "so sanh",
+    "nen chon",
+    "hon",
+    "nao",
+    "layout",
+    "\\bvs\\b"
+   ],
+   "a": "75% giữ hàng phím F và thường có núm xoay trong thân khá gọn; 65% bỏ hàng F nhưng vẫn giữ phím mũi tên và vài phím điều hướng; bản 68 phím là biến thể gần 65%.",
+   "pts": [
+    "Full-size (100%) và 96% / 1800: đủ numpad, hợp người nhập số liệu; chiếm nhiều bề ngang nên giảm chỗ di chuột.",
+    "TKL / 80%: bỏ numpad, giữ hàng F và cụm điều hướng; nhiều chỗ lướt chuột hơn full-size.",
+    "75%: gọn hơn TKL, vẫn còn F1–F12; hợp người vừa chơi vừa làm việc.",
+    "65% / 68 phím: bỏ hàng F, còn mũi tên; hàng F dùng qua phím Fn. Hợp FPS cần nhiều chỗ di chuột và vẫn không muốn mất mũi tên.",
+    "60%: bỏ cả mũi tên và cụm điều hướng, gọn nhất; mũi tên và phím chức năng phải dùng lớp Fn."
+   ],
+   "tr": "FPS sens thấp cần nhiều chỗ di chuột nên 65% trở xuống có lợi. Nếu dùng Excel/phím tắt hàng F nhiều, 75% hợp hơn. Cách bố trí chi tiết từng hãng có thể khác nhau.",
+   "attach": "kb-layout",
+   "chips": [
+    {
+     "l": "Chọn bàn phím gõ êm",
+     "q": "mình muốn bàn phím không quá ồn để vừa chơi vừa gõ"
+    },
+    {
+     "l": "Hall Effect khác cơ thường?",
+     "q": "Hall Effect khác bàn phím cơ thường ở điểm nào"
+    }
+   ],
+   "min": 1
+  },
+  {
+   "id": "kb-quiet-typing",
+   "cat": "keyboard",
+   "title": "Chọn switch và cấu trúc khi vừa chơi vừa gõ",
+   "req": [
+    "switch|ban phim|phim co|\\bgo\\b|tieng go|\\bem\\b|\\bon\\b"
+   ],
+   "t": [
+    "go van ban|go nhieu|danh may|van phong|soan thao",
+    "khong qua on|em\\b|it on|do on|tieng go|yen tinh",
+    "nen chon switch|chon switch|loai switch",
+    "vua choi game vua|vua choi vua"
+   ],
+   "a": "Nếu vừa chơi vừa gõ nhiều và không muốn ồn, đừng chỉ nhìn tên switch hay polling rate. Hãy xét cùng lúc loại switch, cấu trúc (mount, plate, foam), keycap và case.",
+   "pts": [
+    "Switch: linear nhẹ đã bôi trơn thường êm và mượt; tactile nhẹ giúp gõ chính xác mà không quá ồn; clicky thường ồn nhất, nên tránh nếu cần yên tĩnh hoặc call thoại.",
+    "Cấu trúc: gasket mount + foam + plate mềm (như PC) thường cho âm trầm và đỡ chói. Tray mount cũng có thể êm nếu foam và tuning tốt; không có kiểu mount nào luôn hơn.",
+    "Keycap: PBT dày thường cho âm trầm hơn ABS mỏng. Tiếng bottom-out là nguồn ồn lớn, nên gõ nhẹ tay cũng giảm ồn.",
+    "Case: vỏ chắc, có foam thường ít vang hơn vỏ rỗng; nhưng nặng không tự động là tốt hơn.",
+    "Vì bạn cũng chơi game: layout 65–75% gọn và kết nối ổn định (dây hoặc 2.4GHz) quan trọng hơn polling rate cao."
+   ],
+   "tr": "Không có «êm nhất» cho mọi người: âm gõ phụ thuộc cả bề mặt bàn và cách gõ. Nếu chưa có thông tin cấu trúc của một mẫu, mình sẽ nói rõ là chưa có thay vì đoán.",
+   "attach": "kb-typing",
+   "chips": [
+    {
+     "l": "75% và 65% khác nhau thế nào?",
+     "q": "bàn phím 75% và 65% khác nhau thế nào"
+    },
+    {
+     "l": "Từ tính có gõ văn bản được không?",
+     "q": "bàn phím từ tính có phù hợp để gõ văn bản không"
+    }
+   ],
+   "min": 1
+  },
+  {
+   "id": "kb-switch-types",
+   "cat": "keyboard",
+   "title": "Các loại switch bàn phím",
+   "req": [
+    "\\bswitch\\b|linear|tactile|clicky|optical"
+   ],
+   "t": [
+    "loai",
+    "khac",
+    "phan biet",
+    "la gi",
+    "actuation|operating force|hanh trinh|bottom"
+   ],
+   "a": "Switch được phân theo cảm giác (linear, tactile, clicky) và theo cơ chế phát hiện phím (cơ tiếp điểm, optical, từ tính Hall Effect). Hai cách phân loại này khác nhau; đặc biệt, switch từ tính không phải là switch cơ thông thường.",
+   "pts": [
+    "Linear: nhấn thẳng, không nấc, mượt; hợp game nhấn nhanh/lặp nhưng gõ văn bản dễ nhầm vì thiếu phản hồi.",
+    "Tactile: có nấc nhẹ ở điểm kích hoạt báo cho ngón tay biết phím đã nhận; thường dễ gõ chính xác, ít ồn hơn clicky.",
+    "Clicky: nấc kèm tiếng click rõ; thích khi gõ nhưng ồn.",
+    "Optical: phát hiện bằng tia sáng, không có tiếp điểm kim loại; khả năng chỉnh actuation tuỳ mẫu.",
+    "Magnetic / Hall Effect: cảm biến đo từ trường nên biết vị trí phím liên tục, chỉnh được actuation, reset và có Rapid Trigger.",
+    "Thuật ngữ: Operating Force (lực nhấn, gram) · Actuation Point (điểm tính là nhấn) · Total Travel (tổng hành trình, hay gặp khoảng 3,4–4mm) · Pre-travel (đoạn trước điểm kích hoạt) · Bottom-out (nhấn chạm đáy, tạo tiếng và cảm giác cứng)."
+   ],
+   "tr": "Cảm giác còn phụ thuộc lube, lò xo, plate, foam và keycap chứ không chỉ tên loại switch.",
+   "attach": "none",
+   "chips": [
+    {
+     "l": "Hall Effect khác cơ thường?",
+     "q": "Hall Effect khác bàn phím cơ thường ở điểm nào"
+    },
+    {
+     "l": "Chọn switch để gõ + chơi game",
+     "q": "mình vừa chơi game vừa gõ văn bản nên chọn switch nào"
+    }
+   ],
+   "min": 1
+  },
+  {
+   "id": "kb-construction",
+   "cat": "keyboard",
+   "title": "Cấu trúc bàn phím (mount, plate, foam, keycap...)",
+   "req": [
+    "gasket|\\btray\\b|top ?mount|\\bplate\\b|\\bpcb\\b|\\bfoam\\b|stabilizer|\\bstab\\b|hot.?swap|keycap|\\bsouth\\b|\\bnorth\\b|cau truc|\\bcase\\b"
+   ],
+   "t": [],
+   "a": "Cấu trúc quyết định phần lớn cảm giác gõ, âm thanh và khả năng nâng cấp của bàn phím.",
+   "pts": [
+    "Mount: gasket mount (tấm plate treo trên đệm cao su/xốp, thường êm và nảy nhẹ), tray mount (plate bắt vào khay, chắc và đơn giản), top mount (plate bắt vào phần trên của case).",
+    "Plate: kim loại (nhôm, đồng) cho cảm giác cứng, âm sáng hơn; PC/POM mềm hơn, âm trầm hơn; FR4 ở giữa. Plate mềm hơn thường đàn hồi hơn khi gõ.",
+    "PCB: flex-cut (khoét rãnh) làm mạch mềm hơn; PCB hỗ trợ hot-swap cho phép thay switch không cần hàn (cần kiểm tra loại chân 3-pin/5-pin).",
+    "Foam / tiêu âm: lớp foam, đệm switch, IXPE... giảm vang; quá nhiều foam cũng có thể làm âm bí.",
+    "Stabilizer: tuning tốt giảm lạch cạch ở phím dài (Space, Enter, Shift).",
+    "Keycap: profile (Cherry, OEM...) quyết định độ cao và cảm giác; PBT thường bền và ít bóng hơn ABS.",
+    "LED south-facing (đèn hướng về phía người dùng) thường ít vướng keycap profile cao như Cherry hơn north-facing."
+   ],
+   "tr": "Không có kiểu cấu trúc nào luôn tốt hơn: gasket mount không tự động hơn tray mount, và bàn phím nặng không tự động tốt hơn bàn phím nhẹ. Chất lượng tuning quan trọng hơn tên cấu trúc.",
+   "attach": "kb-typing",
+   "chips": [
+    {
+     "l": "Chọn bàn phím gõ êm",
+     "q": "mình muốn bàn phím không quá ồn để vừa chơi vừa gõ"
+    }
+   ]
+  },
+  {
+   "id": "iem-footsteps",
+   "cat": "iem",
+   "title": "Nghe bước chân khi chơi FPS",
+   "req": [
+    "buoc chan|tieng chan|footstep|dinh vi|nghe vi tri|nghe ro|nghe tieng|huong dich"
+   ],
+   "t": [
+    "valorant",
+    "cs2|csgo|counter",
+    "fps",
+    "tai nghe|iem|headset"
+   ],
+   "a": "Để nghe bước chân rõ, điều quan trọng là bass không che mất chi tiết ở dải trung–cao, hai kênh cân bằng, và tai nghe được đeo kín (seal) ổn định. Soundstage rộng không đồng nghĩa với định vị chính xác.",
+   "pts": [
+    "Chất âm: neutral, neutral-bright hoặc kiểu Harman không chói thường dễ nghe chi tiết hơn chất âm V-shaped bass nặng; bass dày dễ che tiếng chân, reload.",
+    "Chi tiết bước chân, reload thường nổi lên ở dải upper-mid đến lower-treble (vài kHz). Quá nhiều năng lượng ở đây gây chói và mỏi tai khi chơi lâu.",
+    "Imaging (định vị trái/phải/trước/sau) phụ thuộc cân bằng kênh, tuning và seal nhiều hơn số lượng driver hay giá tiền.",
+    "Seal: nếu hở, bass tụt và định vị lệch; hãy thử nhiều cỡ eartip.",
+    "Mình chưa có dữ liệu đo hay đánh giá độc lập cho các IEM trong shop. Cụm «hãng định hướng gaming/định vị âm thanh» là thông tin từ hãng, chưa phải kết luận về hiệu quả định vị."
+   ],
+   "tr": "Không thể khẳng định một mẫu cụ thể định vị đối thủ chính xác chỉ dựa vào loại driver hay giá. Cách chắc chắn nhất là nghe thử hoặc dựa vào đo đạc/đánh giá độc lập.",
+   "attach": "iem-foot",
+   "chips": [
+    {
+     "l": "Imaging khác soundstage thế nào?",
+     "q": "imaging và soundstage khác nhau thế nào"
+    },
+    {
+     "l": "Dynamic và Planar",
+     "q": "Dynamic Driver và Planar khác nhau thế nào"
+    },
+    {
+     "l": "Tai nhỏ, đeo lâu bị đau",
+     "q": "tai mình nhỏ đeo IEM lâu hay đau thì nên chọn thế nào"
+    }
+   ],
+   "min": 1
+  },
+  {
+   "id": "iem-imaging",
+   "cat": "iem",
+   "title": "Imaging, soundstage, separation...",
+   "req": [
+    "imaging|soundstage|separation|layering|resolution|detail|transient|tonal|channel balance|can bang kenh|khong gian am|do rong"
+   ],
+   "t": [
+    "khac",
+    "la gi",
+    "phan biet"
+   ],
+   "a": "Imaging là độ chính xác khi định vị nguồn âm (trái/phải/trước/sau). Soundstage là cảm giác không gian rộng và sâu. Hai thứ này khác nhau: tai nghe soundstage rộng chưa chắc định vị chính xác.",
+   "pts": [
+    "Separation: khả năng tách rời từng âm thanh; Layering: cảm giác các lớp âm trước/sau; Resolution / detail retrieval: lượng chi tiết nhỏ nghe được.",
+    "Tonal balance: độ cân bằng giữa các dải tần; Transient response: tốc độ bắt đầu/tắt của âm (tiếng súng, bước chân) nên được nghe gọn.",
+    "Channel balance: độ chênh giữa kênh trái và phải; chênh nhiều làm định vị lệch.",
+    "Với game FPS, imaging chính xác và tonal balance thường quan trọng hơn soundstage rộng."
+   ],
+   "tr": "Các đặc tính này khó thể hiện qua thông số trên giấy; cần đo hoặc nghe thực tế. Catalog chưa có dữ liệu đo cho các IEM trong shop.",
+   "attach": "iem-foot",
+   "chips": [
+    {
+     "l": "Nghe bước chân Valorant",
+     "q": "mình cần tai nghe nghe bước chân rõ trong Valorant"
+    }
+   ]
+  },
+  {
+   "id": "iem-dd-planar",
+   "cat": "iem",
+   "title": "Dynamic Driver và Planar",
+   "req": [
+    "planar|dynamic|\\bdd\\b|balanced armature|\\bba\\b|piezo|hybrid|driver"
+   ],
+   "t": [
+    "khac",
+    "so sanh",
+    "tot hon",
+    "\\bvs\\b",
+    "hon",
+    "la gi",
+    "nhieu driver|multi"
+   ],
+   "a": "Dynamic Driver (DD) là màng loa chuyển động như một loa nhỏ: thường cho bass đầy, tự nhiên và dải tần rộng. Planar dùng màng phẳng mỏng đặt trong từ trường: thường được đánh giá cao về tốc độ và méo thấp, nhưng cần tuning tốt và vỏ thường lớn hơn.",
+   "pts": [
+    "Balanced Armature (BA): khung cân bằng, nhỏ gọn, chi tiết tốt, thường dùng nhiều driver chia dải; bass thường kém đầy hơn DD.",
+    "Piezoelectric: gốm áp điện, thường dùng cho dải treble rất cao như một tweeter bổ sung.",
+    "Hybrid / multi-driver: kết hợp nhiều loại driver. Nhiều driver không đồng nghĩa chất âm tốt hơn: mỗi driver thêm phải được phân tần và phối hợp chính xác.",
+    "Driver 10mm không tự động tốt hơn 6mm: chất âm do thiết kế buồng âm và tuning quyết định.",
+    "Trong catalog: EG280 (1 DD + 1 Planar), EW300 (1 DD 10mm + 1 Planar + 1 Piezo), KUNTEN PRO (1 DD 10mm). Màng loa GEMINI ghi là composite LCP; cấu hình driver chưa được ghi rõ."
+   ],
+   "tr": "Không thể kết luận Planar luôn tốt hơn Dynamic, hay hybrid luôn tốt hơn single DD. Chưa có dữ liệu đo/đánh giá độc lập cho các mẫu trong shop nên mình không xếp hạng chất âm của chúng.",
+   "attach": "iem-all",
+   "chips": [
+    {
+     "l": "Nghe bước chân Valorant",
+     "q": "mình cần tai nghe nghe bước chân rõ trong Valorant"
+    },
+    {
+     "l": "IEM có tốt hơn headset?",
+     "q": "IEM có tốt hơn headset không"
+    }
+   ],
+   "min": 1
+  },
+  {
+   "id": "iem-signature",
+   "cat": "iem",
+   "title": "Chất âm (sound signature) và các dải tần",
+   "req": [
+    "chat am|signature|neutral|warm|v.?shaped|u.?shaped|harman|bass|treble|bright|dark|sub.?bass|mid.?bass|upper.?mid|dai tan|am sang|am am"
+   ],
+   "t": [
+    "la gi",
+    "khac",
+    "phan biet",
+    "chat am",
+    "signature"
+   ],
+   "a": "Sound signature là cách một tai nghe phân bổ năng lượng giữa các dải tần. Mỗi dải ảnh hưởng khác nhau tới game và nhạc.",
+   "pts": [
+    "Sub-bass (dưới khoảng 60Hz): rung, nổ lớn; mid-bass: lực và độ dày của tiếng súng, nổ; lower-mid: độ ấm, nếu nhiều dễ đục.",
+    "Midrange: giọng nói đồng đội; upper-mid: độ rõ của giọng, chi tiết như bước chân, dễ chói nếu quá nhiều.",
+    "Lower-treble: chi tiết như reload, tiếng kim loại; upper-treble: độ thoáng khí, không gian.",
+    "Neutral: cân bằng; Neutral-bright: hơi sáng, tăng chi tiết; Warm: dày ấm, bớt sắc; V-shaped / U-shaped: tăng bass và treble, giảm trung; Harman-like: theo đường mục tiêu Harman, thường được nhiều người đánh giá dễ nghe; Bass-heavy, Bright, Dark: thiên về bass, về treble hoặc bị giảm treble.",
+    "Chơi FPS: chất âm sạch, bass vừa phải thường giúp nghe chi tiết; V-shaped nghe hay cho nhạc nhưng dễ che chi tiết trong game."
+   ],
+   "tr": "Chất âm cảm nhận khác nhau theo tai, seal và nguồn phát. Mình chưa có dữ liệu đo chất âm của các IEM trong shop nên không mô tả cụ thể từng mẫu.",
+   "attach": "none",
+   "chips": [
+    {
+     "l": "Nghe bước chân Valorant",
+     "q": "mình cần tai nghe nghe bước chân rõ trong Valorant"
+    },
+    {
+     "l": "Chơi game + nghe nhạc",
+     "q": "mình vừa chơi game vừa nghe nhạc nên chọn tai nghe thế nào"
+    }
+   ],
+   "min": 1
+  },
+  {
+   "id": "iem-games",
+   "cat": "iem",
+   "title": "Tai nghe theo từng game",
+   "req": [
+    "valorant|cs2|csgo|counter|pubg|apex|fps|overwatch"
+   ],
+   "t": [
+    "nghe nhac",
+    "vua choi game vua nghe",
+    "chat am|tuning"
+   ],
+   "a": "Mỗi game cần điều khác nhau ở âm thanh, nhưng nguyên tắc chung là tonal balance sạch và định vị ổn định.",
+   "pts": [
+    "Valorant: tiếng chân, tiếng kỹ năng và giọng đồng đội; cần chi tiết ở dải trung–cao rõ ràng.",
+    "CS2: bước chân, reload, hướng tiếng súng; nhạy với imaging và cân bằng kênh.",
+    "PUBG: không gian rộng, nghe khoảng cách tiếng súng/xe; chiều sâu sân khấu hữu ích, bass vừa phải để nghe nổ mà không che chi tiết.",
+    "Apex: nhiều âm thanh chồng chéo; khả năng tách âm (separation) quan trọng.",
+    "Vừa chơi vừa nghe nhạc: cần cân bằng giữa tuning cho game (sạch, ít bass) và tuning cho nhạc (nhiều bass/treble hơn); chất âm Harman-like hoặc warm-neutral thường là điểm giữa an toàn."
+   ],
+   "tr": "Đây là hướng chọn chung, chưa phải kết luận cho từng mẫu cụ thể.",
+   "attach": "iem-foot",
+   "chips": [
+    {
+     "l": "Imaging khác soundstage?",
+     "q": "imaging và soundstage khác nhau thế nào"
+    },
+    {
+     "l": "IEM có tốt hơn headset?",
+     "q": "IEM có tốt hơn headset không"
+    }
+   ],
+   "min": 1
+  },
+  {
+   "id": "iem-small-ears",
+   "cat": "iem",
+   "title": "Tai nhỏ, đeo IEM lâu bị đau",
+   "req": [
+    "tai (minh )?nho|dau tai|dao tai|nhuc tai|deo lau|moi tai|ear fatigue|deo khong thoai mai|khong thoai mai|vua tai|housing lon"
+   ],
+   "t": [
+    "iem|nhet tai|in.?ear",
+    "chon",
+    "deo"
+   ],
+   "a": "Với tai nhỏ hoặc dễ đau, fit quan trọng hơn chất âm: hãy ưu tiên vỏ nhỏ gọn, nozzle ngắn, eartip đúng cỡ và dây không kéo tai. Không nên chọn IEM chỉ theo chất âm mà bỏ qua cảm giác đeo.",
+   "pts": [
+    "Thử eartip nhỏ hơn hoặc loại foam mềm; tip quá lớn tạo áp lực trong ống tai và gây đau.",
+    "Chọn shell gọn, nhẹ; shell lớn có thể chạm vành tai ngoài với tai nhỏ.",
+    "Đeo kiểu dây vắt lên tai (over-ear) thường giảm lực kéo; dây tháo rời (2-pin) cho phép đổi dây nhẹ, mềm.",
+    "Nghỉ giải lao, giảm âm lượng; cảm giác mệt tai đến từ cả áp lực lẫn âm lượng và độ chói.",
+    "Nếu ưu tiên cách âm tốt, vẫn cần đeo sâu và kín; điều này có thể xung đột với tai nhỏ. Hãy nói rõ ưu tiên nào quan trọng hơn."
+   ],
+   "tr": "Catalog hiện chưa có kích thước vỏ hoặc độ sâu nozzle của các IEM. Hãy nhắn shop để hỏi kích thước hoặc xem ảnh thật trước khi mua. Mình không đoán fit từ giá hay driver.",
+   "attach": "iem-fit",
+   "chips": [
+    {
+     "l": "IEM có tốt hơn headset?",
+     "q": "IEM có tốt hơn headset không"
+    },
+    {
+     "l": "Mic có cần không?",
+     "q": "mình cần headset có mic tốt để call Discord"
+    }
+   ],
+   "min": 1
+  },
+  {
+   "id": "iem-dac",
+   "cat": "iem",
+   "title": "Kết nối, DAC, USB-C, trở kháng",
+   "req": [
+    "\\bdac\\b|usb.?c|3\\.?5 ?mm|\\bjack\\b|trrs|tro khang|impedance|sensitivity|do nhay|ampli|\\bkeo\\b|kho keo|output"
+   ],
+   "t": [
+    "\\biem\\b|tai nghe",
+    "\\bcan\\b|co can",
+    "kho keo|de keo",
+    "dien thoai|laptop|may tinh|\\bpc\\b|cam vao"
+   ],
+   "a": "IEM USB-C có hai kiểu: bản USB-C có sẵn DAC trong đầu cắm (cắm trực tiếp, không cần DAC rời) và IEM đầu 3.5mm cắm qua dongle USB-C. IEM chỉ có chân 2-pin tháo rời thì dùng với dây/dongle bạn chọn. Hãy kiểm tra thiết bị nguồn trước khi mua.",
+   "pts": [
+    "Điện thoại không còn jack 3.5mm: cần dongle/DAC USB-C. Kiểm tra máy có hỗ trợ audio qua USB-C và mic hay không.",
+    "Máy tính: một jack 3.5mm combo (4 cực, TRRS) mới nhận được mic; PC có hai jack riêng thì mic phải cắm jack mic. Nhầm chuẩn cắm (CTIA/OMTP) có thể làm mic không hoạt động.",
+    "Trở kháng cao KHÔNG đồng nghĩa khó kéo: phải xét cùng độ nhạy (sensitivity) và nguồn phát. IEM thường có độ nhạy cao nên dễ kéo; vấn đề phổ biến hơn là nguồn ồn nền hoặc trở kháng ngõ ra cao làm đổi chất âm.",
+    "Âm lượng không đủ thường gặp khi nguồn yếu và tai nghe độ nhạy thấp; cần xem cả hai thông số trước khi kết luận.",
+    "Bluetooth thường có độ trễ cao hơn dây/2.4GHz và phụ thuộc codec, không phù hợp game cạnh tranh.",
+    "DSP: một số mẫu có chip DSP/mic xử lý trong dây USB; dùng được nhưng phụ thuộc thiết bị và driver."
+   ],
+   "tr": "Mình chỉ có thông số đã đăng trong catalog (xem bên dưới); nếu thiếu, mình sẽ ghi là chưa có thay vì đoán. Nhắn shop để biết phiên bản đầu cắm và thiết bị tương thích trước khi đặt.",
+   "attach": "iem-conn",
+   "chips": [
+    {
+     "l": "Tai nhỏ, đeo lâu bị đau",
+     "q": "tai mình nhỏ đeo IEM lâu hay đau thì nên chọn thế nào"
+    },
+    {
+     "l": "Mic để call Discord",
+     "q": "mình cần headset có mic tốt để call Discord"
+    }
+   ],
+   "min": 2
+  },
+  {
+   "id": "iem-vs-headset",
+   "cat": "iem",
+   "title": "IEM và headset",
+   "req": [
+    "iem|nhet tai|in.?ear",
+    "headset|chup tai|over.?ear|tai nghe chup"
+   ],
+   "t": [
+    "tot hon",
+    "khac",
+    "so sanh",
+    "\\bvs\\b",
+    "hay",
+    "nen chon"
+   ],
+   "a": "Không có bên nào tốt hơn tuyệt đối. IEM và headset khác nhau về cấu tạo và trải nghiệm: chọn theo thời gian đeo, nhu cầu mic, độ thoải mái và ngân sách.",
+   "pts": [
+    "IEM: nhỏ nhẹ; cách âm thụ động tốt nếu đeo kín; thường cho chi tiết tốt trên cùng tầm giá; dây/shell có thể gây mỏi tai khi đeo lâu và mic thường là mic nhỏ trên dây.",
+    "Headset: thường thoải mái hơn cho nhiều người khi đeo lâu (không nhét vào ống tai); mic boom thường tốt hơn mic trên dây; soundstage thường lớn hơn nhưng không luôn định vị tốt hơn; nặng, nóng và clamp có thể gây mệt.",
+    "Chơi Valorant/CS2: cả hai đều dùng được; yếu tố quyết định là chất âm, imaging, fit/comfort và mic nếu cần call.",
+    "Người đeo kính, tóc dày hoặc ở môi trường nóng có thể thấy IEM dễ chịu hơn; người nhạy với vật thể trong tai thường hợp headset hơn."
+   ],
+   "tr": "Nếu không chắc, hãy cho mình biết bạn đeo mấy tiếng mỗi ngày, có cần mic call không và tai/đầu có nhạy cảm gì không; mình sẽ cân nhắc theo đó.",
+   "attach": "hs-mix",
+   "chips": [
+    {
+     "l": "Mic tốt để call Discord",
+     "q": "mình cần headset có mic tốt để call Discord"
+    },
+    {
+     "l": "Tai nhỏ, đeo IEM lâu đau",
+     "q": "tai mình nhỏ đeo IEM lâu hay đau thì nên chọn thế nào"
+    }
+   ],
+   "min": 1
+  },
+  {
+   "id": "hs-open-closed",
+   "cat": "headset",
+   "title": "Open-back và closed-back",
+   "req": [
+    "open.?back|closed.?back|tai nghe (kin|ho)|kin tai|ho tai|cach am|ro am"
+   ],
+   "t": [
+    "khac",
+    "so sanh",
+    "hay",
+    "nen chon"
+   ],
+   "a": "Closed-back kín phía sau cốc nên cách âm thụ động tốt hơn và ít rò âm; open-back để hở nên soundstage thường tự nhiên, rộng hơn và ít bí, nhưng rò âm nhiều và không cách âm.",
+   "pts": [
+    "Closed-back: ít ồn ngoài lọt vào; hợp phòng ồn hoặc dùng mic (ít rò âm vào mic); thường nóng hơn khi đeo lâu và có thể cộng hưởng khoang.",
+    "Open-back: thoáng, ít mệt; âm thanh rò ra ngoài nên người bên cạnh nghe thấy và mic có thể thu lại âm thanh; ít khi có mic boom.",
+    "Phần lớn gaming headset là closed-back có mic; open-back thường là headphone hi-fi riêng, cần mic rời.",
+    "Soundstage rộng của open-back không đảm bảo định vị tốt hơn."
+   ],
+   "tr": "Catalog chưa ghi rõ thiết kế kín/hở của headset ATK Mercury M1; hãy hỏi shop nếu đây là tiêu chí quyết định.",
+   "attach": "hs-over",
+   "chips": [
+    {
+     "l": "Mic để call Discord",
+     "q": "mình cần headset có mic tốt để call Discord"
+    },
+    {
+     "l": "Bluetooth hay 2.4GHz?",
+     "q": "Bluetooth hay 2.4GHz phù hợp chơi game hơn"
+    }
+   ],
+   "min": 1
+  },
+  {
+   "id": "hs-wireless",
+   "cat": "headset",
+   "title": "Bluetooth và 2.4GHz",
+   "req": [
+    "bluetooth|2\\.?4 ?g|2\\.?4ghz|khong day|wireless|dongle"
+   ],
+   "t": [
+    "tai nghe|headset|iem",
+    "khac",
+    "hay",
+    "nen chon",
+    "phu hop",
+    "choi game"
+   ],
+   "a": "Với chơi game, 2.4GHz (dongle USB) thường phù hợp hơn: độ trễ thấp và ổn định hơn. Bluetooth tiện đa thiết bị nhưng độ trễ cao hơn và thay đổi theo codec/thiết bị, nên khó phù hợp game cạnh tranh.",
+   "pts": [
+    "2.4GHz: độ trễ thấp (ví dụ ATK Mercury M1 công bố khoảng 13ms), cần cắm dongle vào cổng USB; thường dùng được mic ổn hơn.",
+    "Bluetooth: kết nối nhiều thiết bị, tiện cho điện thoại; độ trễ thường cao hơn nhiều (tuỳ codec) nên tiếng bước chân/súng có thể lệch hình; mic ở chế độ hands-free có thể chất lượng thấp hơn.",
+    "Có dây (3.5mm/USB): ổn định, không lo pin; đổi lại vướng dây.",
+    "Pin và thời lượng: kiểm tra thông số pin; thông số «60 giờ» của Mercury M1 là theo hãng ở 50% volume và bật đèn."
+   ],
+   "tr": "Nếu chơi game cạnh tranh, ưu tiên dây hoặc 2.4GHz; dùng Bluetooth khi di động hoặc nghe nhạc.",
+   "attach": "hs-wl",
+   "chips": [
+    {
+     "l": "Open-back và closed-back",
+     "q": "open-back và closed-back khác nhau thế nào"
+    },
+    {
+     "l": "Mic để call Discord",
+     "q": "mình cần headset có mic tốt để call Discord"
+    }
+   ],
+   "min": 1
+  },
+  {
+   "id": "hs-mic",
+   "cat": "headset",
+   "title": "Microphone để call Discord",
+   "req": [
+    "\\bmic\\b|micro|microphone|discord|voice chat|\\bcall\\b|khu on|dam thoai|\\benc\\b"
+   ],
+   "t": [
+    "tot",
+    "headset|tai nghe",
+    "discord|voice chat",
+    "boom|detach|thao roi"
+   ],
+   "a": "Mic tốt cho Discord phụ thuộc vào vị trí mic gần miệng, khả năng khử ồn, chất lượng xử lý và việc mic có tháo rời được không. Thông số trên giấy khó phản ánh đúng chất lượng thật.",
+   "pts": [
+    "Mic boom (cần mic gần miệng) thường thu rõ giọng và ít tạp âm hơn mic nhỏ trên dây IEM, vì gần miệng hơn; đây là nhận xét chung.",
+    "Khử ồn ENC/AI xử lý trong thiết bị hoặc driver; giúp giảm ồn nền nhưng có thể làm giọng bị méo nhẹ hoặc cắt chữ.",
+    "Mic tháo rời (detachable) tiện khi không call; USB mic có xử lý riêng cho chất lượng ổn định hơn jack analog tuỳ thiết bị.",
+    "Đặt mic cách miệng khoảng 2–3 ngón tay, lệch khỏi luồng hơi thở để tránh tiếng bụp.",
+    "Trong catalog: ATK Mercury M1 ghi mic ENC Noise Reduction; EG280 và GEMINI có mic; EW300 chỉ có mic ở bản DSP; KUNTEN PRO chưa ghi thông tin mic."
+   ],
+   "tr": "Chưa có đánh giá độc lập về chất lượng mic của các sản phẩm trong shop, nên mình không khẳng định mẫu nào có mic «tốt nhất».",
+   "attach": "hs-mic",
+   "chips": [
+    {
+     "l": "Bluetooth hay 2.4GHz?",
+     "q": "Bluetooth hay 2.4GHz phù hợp chơi game hơn"
+    },
+    {
+     "l": "Valorant, đeo 4–5 tiếng/ngày",
+     "q": "mình chơi Valorant cần nghe bước chân rõ mic ổn để call Discord và đeo khoảng 4 đến 5 tiếng mỗi ngày"
+    }
+   ],
+   "min": 1
+  },
+  {
+   "id": "hs-comfort",
+   "cat": "headset",
+   "title": "Headset: cấu tạo và độ thoải mái",
+   "req": [
+    "headset|chup tai|over.?ear|on.?ear|earpad|clamp|headband|\\bnang\\b(?! cap)|dem tai|deo lau"
+   ],
+   "t": [
+    "thoai mai",
+    "\\bnang\\b(?! cap)",
+    "deo lau|tieng",
+    "driver"
+   ],
+   "a": "Với headset, độ thoải mái khi đeo lâu phụ thuộc trọng lượng, lực kẹp (clamp force), chất liệu và độ dày đệm tai (earpad), và băng đầu. Driver lớn không đồng nghĩa với âm thanh hay hơn.",
+   "pts": [
+    "Over-ear ôm trọn tai; on-ear đặt lên tai nên dễ ép tai khi đeo lâu.",
+    "Trọng lượng và clamp: nặng và kẹp chặt gây mỏi sau vài giờ; đeo kính thì clamp càng quan trọng.",
+    "Earpad: da dễ nóng và cách âm tốt; vải/lưới thoáng hơn nhưng cách âm kém hơn; velour êm nhưng giữ nhiệt.",
+    "Âm thanh: sound signature, imaging, soundstage, separation, bass, độ rõ giọng, treble, độ méo; có EQ trong phần mềm thì có thể điều chỉnh.",
+    "Nếu đeo 4–5 tiếng/ngày, hãy ưu tiên trọng lượng và clamp trước, sau đó mới tới driver."
+   ],
+   "tr": "Catalog hiện chưa có trọng lượng hay lực kẹp của ATK Mercury M1; mình sẽ nói rõ là chưa có thay vì đoán.",
+   "attach": "hs-over",
+   "chips": [
+    {
+     "l": "Mic để call Discord",
+     "q": "mình cần headset có mic tốt để call Discord"
+    },
+    {
+     "l": "Open-back và closed-back",
+     "q": "open-back và closed-back khác nhau thế nào"
+    }
+   ],
+   "min": 1
+  },
+  {
+   "id": "pad-size",
+   "cat": "mousepad",
+   "title": "Kích thước lót chuột",
+   "req": [
+    "kich thuoc|size|deskmat|large|medium|small|rong|to nho|co nao"
+   ],
+   "t": [
+    "lot chuot|mousepad|\\bpad\\b",
+    "dpi|sens|nhay",
+    "valorant|cs2|fps",
+    "thap"
+   ],
+   "a": "Kích thước lót chuột nên chọn theo quãng quét chuột cần cho một lượt xoay, không theo DPI đơn thuần. DPI thấp chỉ có ý nghĩa khi kết hợp với sens trong game: cái quyết định là số cm cần di chuột để xoay 360° (cm/360).",
+   "pts": [
+    "Công thức Valorant: cm/360 = 360 ÷ (DPI × sens × 0,07) × 2,54. Ví dụ DPI 800, sens 0,4 cho khoảng 41cm/360. CS2 dùng hệ số 0,022 thay cho 0,07.",
+    "Quy tắc suy luận: chiều ngang bề mặt nên ít nhất cỡ cm/360 chia đôi (để xoay 180° không nhấc chuột) cộng thêm vài cm biên. Với khoảng 40cm/360, cần tối thiểu khoảng 20cm, nhưng nhiều người thoải mái hơn với 40–45cm ngang.",
+    "Kích thước tham khảo (mỗi hãng khác nhau): Small khoảng 25×21cm, Medium khoảng 32–36cm, Large khoảng 45cm trở lên, Deskmat khoảng 90cm trở lên và thường phủ cả bàn phím.",
+    "Sens thấp (cm/360 lớn) hoặc hay dùng cả cánh tay: chọn Large hoặc Deskmat. Sens cao, dùng cổ tay: Medium là đủ.",
+    "Bàn nhỏ, bàn phím chiếm chỗ: tính cả diện tích còn lại trên bàn."
+   ],
+   "tr": "Nếu bạn cho mình DPI và sens (hoặc cm/360) và game, mình sẽ tính chính xác hơn. Catalog hiện chưa có kích thước của lót chuột trong shop; cần hỏi shop.",
+   "attach": "pad",
+   "chips": [
+    {
+     "l": "Control và speed khác nhau?",
+     "q": "control pad và speed pad khác nhau ra sao"
+    },
+    {
+     "l": "Lót mềm và cứng?",
+     "q": "mousepad mềm và cứng ảnh hưởng thế nào"
+    }
+   ],
+   "min": 1
+  },
+  {
+   "id": "pad-softness",
+   "cat": "mousepad",
+   "title": "Lót chuột mềm và cứng, độ lún, base",
+   "req": [
+    "\\bmem\\b|\\bcung\\b|\\bfirm\\b|\\bsoft\\b|xsoft|\\bmid\\b|do lun|\\blun\\b|poron|rubber|\\bbase\\b|do day|\\bday\\b|\\bdem\\b"
+   ],
+   "t": [
+    "lot chuot|mousepad|\\bpad\\b",
+    "anh huong",
+    "khac"
+   ],
+   "a": "Độ mềm và độ lún của lót chuột ảnh hưởng đến cảm giác điều khiển và khả năng dừng tâm, nhưng theo cách gián tiếp: lún nhiều thì bề mặt hơi «ôm» chuột và thoải mái cho cổ tay; cứng thì ổn định và phản hồi chắc.",
+   "pts": [
+    "Soft / Xsoft: lún nhiều, êm tay, cảm giác chuột «chìm»; có thể làm dừng ở mức êm hơn nhưng micro-adjust kém chắc hơn với một số người.",
+    "Mid / Firm: ít lún, phản hồi chắc, dễ cảm nhận bề mặt; hợp người thích chính xác và cảm giác sắc nét.",
+    "Base: rubber base chống trượt cho pad; Poron là lớp foam đặc biệt ở một số hãng cho cảm giác lún khác; độ dày ảnh hưởng độ êm và cách pad chống rung.",
+    "Độ lún không tự cho thấy pad control hay speed; bề mặt (ma sát) mới quyết định cái đó.",
+    "Cảm nhận mềm/cứng rất chủ quan; nên chọn theo tay."
+   ],
+   "tr": "Catalog hiện chưa ghi độ lún, độ dày hay base của lót chuột trong shop; hãy hỏi shop nếu đây là tiêu chí chính.",
+   "attach": "pad",
+   "chips": [
+    {
+     "l": "Control và speed khác nhau?",
+     "q": "control pad và speed pad khác nhau ra sao"
+    },
+    {
+     "l": "Chọn kích thước",
+     "q": "mình chơi Valorant DPI thấp nên chọn lót chuột kích thước nào"
+    }
+   ],
+   "min": 1
+  },
+  {
+   "id": "pad-control-speed",
+   "cat": "mousepad",
+   "title": "Lót chuột control, speed, balanced",
+   "req": [
+    "control|speed|balanced|hybrid|lot chuot|mousepad|\\bpad\\b|ma sat|stopping|glide|friction"
+   ],
+   "t": [
+    "khac",
+    "so sanh",
+    "la gi",
+    "ra sao",
+    "nen chon",
+    "fps",
+    "valorant"
+   ],
+   "a": "Pad control có ma sát cao nên chuột dừng chắc, dễ micro-adjust và dừng tâm; pad speed có ma sát thấp nên chuột trượt nhanh, flick nhẹ tay nhưng khó dừng hơn; balanced / hybrid nằm giữa hai kiểu này.",
+   "pts": [
+    "Static friction: lực cần để bắt đầu trượt; Dynamic friction: lực cản khi đang trượt; Stopping power: khả năng dừng chuột đúng chỗ.",
+    "Glide consistency: độ đều của trượt; texture: kết cấu bề mặt; độ bền và khả năng chịu ẩm quyết định tuổi thọ và độ ổn định theo thời gian.",
+    "Control: ưu tiên kiểm soát, tracking và dừng tâm; cần lực tay nhiều hơn và đôi khi mòn skate nhanh hơn. Speed: nhanh, nhẹ tay; dễ vượt tâm với người chưa quen.",
+    "Không phải mọi người chơi FPS đều cần pad control: tuỳ sens, grip, trọng lượng chuột và thói quen; nhiều người chơi Valorant thích balanced, người khác thích control hoặc speed."
+   ],
+   "tr": "Chỉ lót chuột God Chosen Artemis99 Control có trong catalog (bề mặt control theo thông tin hãng). Mình chưa có số đo ma sát hay độ bền độc lập.",
+   "attach": "pad",
+   "chips": [
+    {
+     "l": "Chọn kích thước pad",
+     "q": "mình chơi Valorant DPI thấp nên chọn lót chuột kích thước nào"
+    },
+    {
+     "l": "Lót mềm và cứng",
+     "q": "mousepad mềm và cứng ảnh hưởng thế nào"
+    }
+   ],
+   "min": 1
+  },
+  {
+   "id": "x-build-budget",
+   "cat": "build",
+   "title": "Phân bổ ngân sách cho cả bộ gear",
+   "req": [
+    "phan bo|chia ngan sach|uu tien mua|nen mua gi truoc|mua gi truoc|chia tien"
+   ],
+   "t": [
+    "ngan sach",
+    "gear"
+   ],
+   "a": "Nên ưu tiên theo thiết bị ảnh hưởng nhiều nhất tới trải nghiệm của bạn, không chia đều và không luôn chọn món đắt nhất mỗi loại.",
+   "pts": [
+    "Với FPS cạnh tranh: chuột và lót chuột ảnh hưởng trực tiếp tới aim; âm thanh quan trọng với thông tin; bàn phím có RT hữu ích nhưng không bắt buộc (suy luận chung).",
+    "Đã có thiết bị tốt thì không cần mua lại loại tương tự.",
+    "Mô tả ngân sách và nhu cầu của bạn, mình sẽ chọn combo trong catalog và kiểm tra tổng tiền."
+   ],
+   "tr": "Giá trong catalog là khoảng (ví dụ 3xxk) nên mình luôn kiểm tra cả tổng thấp nhất và cao nhất; giá chính xác cần nhắn shop.",
+   "attach": "none",
+   "chips": [
+    {
+     "l": "Build bộ 2 triệu cho Valorant",
+     "q": "build bộ gear 2 triệu chơi Valorant"
+    }
+   ]
+  }
+ ]
+}

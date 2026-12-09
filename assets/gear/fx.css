@@ -1,0 +1,68 @@
+/* GEAR RUNWAY - lớp hiệu ứng tương tác (fx.js): thẻ nghiêng 3D, chuyển trang màn che, tiêu đề hiện theo dòng,
+   nút hút con trỏ + mũi tên cam, con trỏ tuỳ chỉnh. Thuần CSS/JS, trắng-đen-cam. */
+:root { --fx-or: #E96818; --fx-bg: #F5F5F3; --fx-ease: cubic-bezier(.2, .8, .2, 1); --fx-wipe: cubic-bezier(.76, 0, .24, 1); }
+
+/* ---------- 1. Thẻ sản phẩm nghiêng 3D + vệt sáng ---------- */
+.fx-tilt-on .product-card .card-gallery { transform: perspective(900px) rotateX(var(--fx-rx, 0deg)) rotateY(var(--fx-ry, 0deg)) scale(var(--fx-s, 1)); transition: transform .5s var(--fx-ease); will-change: transform; position: relative; }
+.fx-tilt-on .product-card .card-gallery.is-tilting { transition: transform .08s linear; }
+.fx-tilt-on .product-card .card-gallery::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3; opacity: 0; transition: opacity .35s ease; border-radius: inherit;
+  background: radial-gradient(300px circle at var(--fx-gx, 50%) var(--fx-gy, 50%), rgba(255,255,255,.75), rgba(233,104,24,.07) 42%, transparent 68%); }
+.fx-tilt-on .product-card .card-gallery.is-tilting::after { opacity: 1; }
+
+/* ---------- 2. Chuyển trang kiểu màn che ---------- */
+.fx-curtain { position: fixed; inset: 0; z-index: 2147482000; background: var(--fx-bg); border-top: 2px solid var(--fx-or); transform: translate3d(0, 101%, 0); transition: transform .6s var(--fx-wipe); pointer-events: all; }
+.fx-curtain.is-in { transform: none; }
+.fx-curtain::after { content: "GEAR RUNWAY"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font: 600 11px/1 Inter, system-ui, sans-serif; letter-spacing: .34em; color: #3a3a3e; opacity: 0; transition: opacity .3s ease .25s; }
+.fx-curtain.is-in::after { opacity: 1; }
+html.fx-arrive::before { content: ""; position: fixed; inset: 0; z-index: 2147482000; background: var(--fx-bg); border-bottom: 2px solid var(--fx-or); pointer-events: none; animation: fx-out .75s var(--fx-wipe) .12s forwards; }
+@keyframes fx-out { to { transform: translate3d(0, -101%, 0); } }
+
+/* ---------- 4. Tiêu đề hiện theo từng dòng ---------- */
+.fx-h .fx-l { display: block; overflow: hidden; padding: .18em 0 .14em; margin: -.18em 0 -.14em; white-space: nowrap; }
+.fx-h .fx-l > span { display: block; transform: translate3d(0, 115%, 0); transition: transform .95s var(--fx-ease); transition-delay: calc(var(--i, 0) * 95ms); }
+.fx-h.is-in .fx-l > span { transform: none; }
+
+/* ---------- 5. Nút hút con trỏ + mũi tên cam ---------- */
+.fx-mag { translate: var(--fx-mx, 0) var(--fx-my, 0); transition: translate .45s var(--fx-ease); }
+.fx-mag.is-mag { transition: translate .12s linear; }
+.fx-arrow::after { content: "→"; display: inline-block; max-width: 0; margin-left: 0; opacity: 0; overflow: hidden; vertical-align: middle; color: var(--fx-or); font-weight: 700; transform: translateX(-8px);
+  transition: max-width .4s var(--fx-ease), margin-left .4s var(--fx-ease), opacity .3s ease, transform .4s var(--fx-ease); }
+.fx-arrow:hover::after, .fx-arrow:focus-visible::after { max-width: 1.4em; margin-left: .55em; opacity: 1; transform: none; }
+.gear-open__btn i { display: inline-block; transition: transform .4s var(--fx-ease); } .gear-open__btn:hover i { transform: translateX(6px); }
+.gear-open__btn--primary i { color: var(--fx-or); }
+
+/* ---------- 7. Con trỏ tuỳ chỉnh (chỉ máy có chuột) ---------- */
+.fx-cur, .fx-cur-dot { position: fixed; left: 0; top: 0; z-index: 2147483600; pointer-events: none; opacity: 0; transition: opacity .25s ease; will-change: transform; }
+.fx-cur-dot { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: var(--fx-or); }
+.fx-cur { width: 34px; height: 34px; margin: -17px 0 0 -17px; display: grid; place-items: center; }
+.fx-cur i { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid var(--fx-or); background: rgba(233,104,24,0); transition: transform .35s var(--fx-ease), background .3s ease, border-color .3s ease; }
+.fx-cur b { position: relative; font: 700 11px/1 Inter, system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #fff; opacity: 0; transition: opacity .2s ease; }
+.fx-cur-on .fx-cur, .fx-cur-on .fx-cur-dot { opacity: 1; }
+.fx-cur.is-link i { transform: scale(1.35); background: rgba(233,104,24,.12); }
+.fx-cur.is-view i { transform: scale(2.1); background: var(--fx-or); border-color: var(--fx-or); }
+.fx-cur.is-view b { opacity: 1; }
+.fx-cur-dot.is-hide { opacity: 0 !important; }
+.fx-cur.is-down i { transform: scale(.8); } .fx-cur.is-view.is-down i { transform: scale(1.8); }
+.fx-cur.is-text i { transform: scale(.3); }
+
+/* ---------- giảm chuyển động: giữ hiệu ứng ở dạng dịu (mờ dần, không nghiêng/hút) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .fx-h .fx-l > span { transform: none; opacity: 0; transition: opacity .6s ease; transition-delay: calc(var(--i, 0) * 80ms); }
+  .fx-h.is-in .fx-l > span { opacity: 1; }
+  .fx-curtain { transform: none; opacity: 0; transition: opacity .25s ease; } .fx-curtain.is-in { opacity: 1; }
+  html.fx-arrive::before { animation: fx-fade .35s ease .05s forwards; }
+  @keyframes fx-fade { to { opacity: 0; } }
+}
+
+/* ---------- Vệt sáng trắng siêu nhẹ lướt qua sản phẩm (rê chuột; trên cảm ứng: khi cuộn tới) ---------- */
+.product-card .card-gallery { position: relative; }
+.product-card .card-gallery::before { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit; opacity: 0;
+  background: linear-gradient(108deg, rgba(255,255,255,0) 42%, rgba(255,255,255,.26) 50%, rgba(255,255,255,0) 58%) 130% 0 / 260% 100% no-repeat; }
+.product-card .card-gallery.fx-sheen::before { animation: fx-sheen 1.5s cubic-bezier(.45, .05, .25, 1) both; }
+@keyframes fx-sheen { 0% { opacity: 0; background-position: 130% 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; background-position: -30% 0; } }
+
+/* ---------- Vệt sáng trắng lướt qua bàn phím footer (cắt theo hình bàn phím) ---------- */
+.gk-tilt::before { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0; transform: translateZ(3px);
+  -webkit-mask: url(products/trungear-keyboard.png) center / 100% 100% no-repeat; mask: url(products/trungear-keyboard.png) center / 100% 100% no-repeat;
+  background: linear-gradient(108deg, rgba(255,255,255,0) 40%, rgba(255,255,255,.62) 50%, rgba(255,255,255,0) 60%) 130% 0 / 260% 100% no-repeat; }
+.gk-tilt.fx-sheen::before { animation: fx-sheen 1.9s cubic-bezier(.45, .05, .25, 1) both; }
