@@ -103,7 +103,7 @@
   }
   var store = {
     list: function () {
-      if (DEMO) { var d; try { d = JSON.parse(localStorage.getItem(DEMO_KEY)); } catch (e) {} if (!d) { d = demoSeed(); localStorage.setItem(DEMO_KEY, JSON.stringify(d)); } return Promise.resolve(d.filter(function (x) { return x.status !== 'pending'; })); }
+      if (DEMO) { var d; try { d = JSON.parse(localStorage.getItem(DEMO_KEY)); } catch (e) {} if (!d) { d = demoSeed(); try { localStorage.setItem(DEMO_KEY, JSON.stringify(d)); } catch (e) {} } return Promise.resolve(d.filter(function (x) { return x.status !== 'pending'; })); }
       if (!LIVE) return Promise.resolve([]);
       return api('/rest/v1/reviews_public?select=*&order=created_at.desc&limit=500');
     },
@@ -147,7 +147,6 @@
     var meta = el('div', 'gr-card__meta'); var nm = el('span', 'gr-card__name', r.display_name || 'Thành viên');
     if (r.verified) { var v = el('span', 'gr-verified', '✓ Thành viên đã xác thực'); nm.appendChild(document.createTextNode(' ')); meta.appendChild(nm); meta.appendChild(v); } else meta.appendChild(nm);
     meta.appendChild(el('time', 'gr-card__date', fmtDate(r.created_at)));
-    if (r.demo) meta.appendChild(el('span', 'gr-demo', 'BẢN MINH HỌA'));
     by.appendChild(meta); c.appendChild(by); return c;
   }
   function avg(list) { return list.length ? list.reduce(function (s, r) { return s + r.rating; }, 0) / list.length : 0; }
