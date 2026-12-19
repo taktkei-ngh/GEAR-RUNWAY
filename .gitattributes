@@ -1,0 +1,5 @@
+# GEAR RUNWAY – giữ LF cho script và SQL, kể cả trên Windows (core.autocrlf=true).
+# CRLF làm hỏng `sh tools/*.sh` (lỗi "\r: command not found") và làm sai checksum migration.
+*.sh      text eol=lf
+*.sql     text eol=lf
+*.sha256  text eol=lf

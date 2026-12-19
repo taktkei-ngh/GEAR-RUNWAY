@@ -9,6 +9,7 @@
 --  ⚠️ Chưa có Admin ở baseline (chưa có bảng admin_roles) → test Admin sẽ thêm từ Giai đoạn 1 (xem cuối file).
 -- ============================================================
 begin;
+select set_config('t.p0', (select count(*) from public.profiles)::text, true);
 
 -- ---------- Fixtures (chạy bằng quyền owner, không có JWT => trigger chống giả mạo không can thiệp) ----------
 insert into auth.users (id, email, raw_user_meta_data, email_confirmed_at) values
@@ -24,7 +25,7 @@ insert into public.reviews (user_id, rating, title, content, status, is_demo) va
 
 -- lùi updated_at của review A để không dính rate limit 30s ở test bên dưới
 alter table public.reviews disable trigger reviews_rules;
-update public.reviews set updated_at = now() - interval '1 minute';
+update public.reviews set updated_at = now() - interval '1 minute' where user_id in ('aaaaaaaa-0000-0000-0000-00000000000a', 'aaaaaaaa-0000-0000-0000-00000000000b', 'aaaaaaaa-0000-0000-0000-00000000000c');
 alter table public.reviews enable trigger reviews_rules;
 
 -- ---------- T1: trigger handle_new_user / sync_verified ----------
@@ -32,7 +33,7 @@ do $$
 declare n int; v boolean; nm text;
 begin
   select count(*) into n from public.profiles;
-  if n <> 4 then raise exception 'FAIL T1: profiles phải có 4 dòng, thực tế %', n; end if;
+  if n <> current_setting('t.p0')::int + 4 then raise exception 'FAIL T1: trigger phải tạo đúng 4 hồ sơ, thực tế %', n - current_setting('t.p0')::int; end if;
   select verified, display_name into v, nm from public.profiles where id = 'aaaaaaaa-0000-0000-0000-00000000000a';
   if v is not true or nm <> 'User A' then raise exception 'FAIL T1: profile A sai (verified=%, name=%)', v, nm; end if;
   select verified into v from public.profiles where id = 'aaaaaaaa-0000-0000-0000-00000000000b';
@@ -44,8 +45,9 @@ end $$;
 
 -- ---------- T2: KHÁCH (anon) ----------
 do $$
-declare n int; ok boolean; cols int;
+declare n int; ok boolean; cols int; expected int;
 begin
+  select count(*) into expected from public.reviews where status = 'approved' and not is_demo;   -- đo bằng quyền owner trước khi đổi role
   perform set_config('request.jwt.claims', '{"role":"anon"}', true);
   execute 'set local role anon';
 
@@ -55,7 +57,7 @@ begin
   if n <> 0 then raise exception 'FAIL T2: khách đọc được % dòng bảng profiles', n; end if;
 
   select count(*) into n from public.reviews_public;
-  if n <> 1 then raise exception 'FAIL T2: reviews_public phải chỉ có 1 review đã duyệt (không pending, không demo), thực tế %', n; end if;
+  if n <> expected then raise exception 'FAIL T2: reviews_public phải có đúng % review đã duyệt (không pending, không demo), thực tế %', expected, n; end if;
   select count(*) into cols from information_schema.columns
    where table_schema = 'public' and table_name = 'reviews_public' and column_name ilike '%email%';
   if cols <> 0 then raise exception 'FAIL T2: reviews_public lộ cột email'; end if;

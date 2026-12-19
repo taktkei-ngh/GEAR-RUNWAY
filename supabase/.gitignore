@@ -1,8 +1,7 @@
-# Supabase
+# Supabase CLI (giống tệp do `supabase init` sinh ra): không commit trạng thái liên kết và biến môi trường
 .branches
 .temp
 
-# dotenvx
-.env.keys
-.env.local
-.env.*.local
+# dotenvs
+.env*
+!.env.example

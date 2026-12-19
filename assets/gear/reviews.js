@@ -1,15 +1,33 @@
 /*
  * reviews.js – Community Reviews cho site tĩnh GEAR RUNWAY (không cần React).
- * Dữ liệu + đăng nhập: Supabase (REST + Auth, không dùng SDK). Cấu hình: window.GEAR.reviews {url, key}.
- * Nếu chưa cấu hình -> hiển thị trạng thái "chưa có đánh giá", KHÔNG hiển thị dữ liệu giả.
- * Chế độ thử (chỉ localhost + ?reviews-demo=1): dữ liệu gắn nhãn DEMO/TEST, lưu trong localStorage của trình duyệt.
+ * Dữ liệu + đăng nhập: Supabase (REST + Auth, không dùng SDK). Cấu hình: window.GEAR.reviews {url, key} (CHỈ anon key; khoá bí mật bị từ chối).
+ * Production (mọi host KHÁC localhost): KHÔNG BAO GIỜ có DEMO. Không do query string, không do cấu hình, không do lỗi API.
+ *   - Chưa cấu hình Supabase  -> trạng thái "chưa có đánh giá" / "đang được thiết lập", không dữ liệu giả.
+ *   - Có cấu hình             -> dữ liệu thật từ view reviews_public. API lỗi/timeout -> báo lỗi, KHÔNG rơi về DEMO.
+ * Chế độ DEMO (chỉ để phát triển): host là localhost/127.0.0.1/[::1] VÀ có ?reviews-demo=1. Dữ liệu giả gắn nhãn "(DEMO)", lưu trong localStorage.
+ * Quyền ghi của thành viên (khớp RBAC của DB): chỉ POST (upsert) rating/title/content. KHÔNG có xoá; kiểm duyệt/xoá là việc của admin qua RPC
+ * admin_set_review_status / admin_delete_review (không có giao diện admin trong tệp này).
  * Mọi nội dung người dùng chỉ được chèn bằng textContent (chống XSS).
  */
 (function () {
   'use strict';
   var CFG = (window.GEAR && window.GEAR.reviews) || {};
-  var DEMO = !/[?&]reviews-live=1(?:&|$)/.test(location.search);
-  var LIVE = !!(CFG.url && CFG.key) && !DEMO;
+  var IS_DEV = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  var DEMO = IS_DEV && /[?&]reviews-demo=1(?:&|$)/.test(location.search);
+  var API_TIMEOUT_MS = 15000;
+  /* Khoá bí mật (service_role / sb_secret_) tuyệt đối không được nằm ở frontend: nếu cấu hình nhầm thì coi như CHƯA cấu hình. */
+  function isSecretKey(k) {
+    if (/^sb_secret_/i.test(k)) return true;
+    try { var p = k.split('.'); if (p.length === 3) { var j = JSON.parse(atob(p[1].replace(/-/g, '+').replace(/_/g, '/'))); if (j && /service_role/.test(String(j.role))) return true; } } catch (e) {}
+    return false;
+  }
+  function cfgOk(c) {
+    if (!(c && c.url && c.key)) return false;
+    if (!/^https:\/\//i.test(c.url) && !(IS_DEV && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(c.url))) return false;
+    if (isSecretKey(String(c.key))) { try { console.error('[reviews] Khoá bí mật không được dùng ở frontend – bỏ qua cấu hình Supabase.'); } catch (e) {} return false; }
+    return true;
+  }
+  var LIVE = !DEMO && cfgOk(CFG);
   var AUTH_KEY = 'gear-auth-v1';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
@@ -17,28 +35,52 @@
 
   /* ---------------- phiên đăng nhập ---------------- */
   var session = null;
-  function loadSession() { try { session = JSON.parse(localStorage.getItem(AUTH_KEY) || 'null'); } catch (e) { session = null; } if (session && session.expires_at && session.expires_at * 1000 < Date.now() && !DEMO) session = null; }
+  function loadSession() { try { session = JSON.parse(localStorage.getItem(AUTH_KEY) || 'null'); } catch (e) { session = null; } if (session && !(session.user && session.user.id)) session = null; if (session && session.expires_at && session.expires_at * 1000 < Date.now() && !DEMO) session = null; }
+  /* Trước đây DEMO là mặc định trên mọi host: dọn dữ liệu/phiên DEMO còn sót trong trình duyệt khách (token "demo" sẽ bị server từ chối 401). */
+  function purgeDemoResidue() { if (DEMO) return; try { localStorage.removeItem('gear-demo-reviews-v3'); var s = JSON.parse(localStorage.getItem(AUTH_KEY) || 'null'); if (s && s.access_token === 'demo') localStorage.removeItem(AUTH_KEY); } catch (e) {} }
   function saveSession(s) { session = s; try { s ? localStorage.setItem(AUTH_KEY, JSON.stringify(s)) : localStorage.removeItem(AUTH_KEY); } catch (e) {} }
   function consumeHash() {
-    if (!LIVE || location.hash.indexOf('access_token=') < 0) return Promise.resolve();
+    if (!LIVE) return Promise.resolve();
+    if (/[#&]error(_description)?=/.test(location.hash)) { history.replaceState(null, '', location.pathname + location.search); toast('Đăng nhập không thành công. Vui lòng thử lại.', true); return Promise.resolve(); }
+    if (location.hash.indexOf('access_token=') < 0) return Promise.resolve();
     var p = new URLSearchParams(location.hash.slice(1));
     var tok = p.get('access_token');
     history.replaceState(null, '', location.pathname + location.search);
     return api('/auth/v1/user', { token: tok }).then(function (u) {
+      if (!u || !u.id) throw new Error('bad-user');
       saveSession({ access_token: tok, expires_at: Math.floor(Date.now() / 1000) + Number(p.get('expires_in') || 3600), user: { id: u.id } });
-    }).catch(function () {});
+    }).catch(function () { toast('Không xác thực được phiên đăng nhập. Vui lòng đăng nhập lại.', true); });
   }
   function api(path, o) {
     o = o || {};
     var h = { apikey: CFG.key, Authorization: 'Bearer ' + (o.token || (session && session.access_token) || CFG.key), 'Content-Type': 'application/json' };
     if (o.prefer) h.Prefer = o.prefer;
-    return fetch(CFG.url.replace(/\/$/, '') + path, { method: o.method || 'GET', headers: h, body: o.body ? JSON.stringify(o.body) : undefined }).then(function (r) {
+    var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, API_TIMEOUT_MS) : null;
+    function done() { if (timer) clearTimeout(timer); }
+    return fetch(CFG.url.replace(/\/$/, '') + path, { method: o.method || 'GET', headers: h, body: o.body ? JSON.stringify(o.body) : undefined, signal: ctl ? ctl.signal : undefined }).then(function (r) {
       return r.text().then(function (t) {
         var j = null; try { j = t ? JSON.parse(t) : null; } catch (e) {}
-        if (!r.ok) { var err = new Error((j && (j.message || j.msg || j.error_description)) || ('HTTP ' + r.status)); err.status = r.status; throw err; }
+        if (!r.ok) { var err = new Error((j && (j.message || j.msg || j.error_description)) || ('HTTP ' + r.status)); err.status = r.status; err.code = j && j.code; throw err; }
         return j;
       });
-    });
+    }, function (e) { var er = new Error(e && e.name === 'AbortError' ? 'timeout' : 'network'); er.timeout = !!(e && e.name === 'AbortError'); throw er; })
+      .then(function (v) { done(); return v; }, function (e) { done(); throw e; });
+  }
+  /* Thông báo lỗi cho người dùng (không lộ chi tiết máy chủ). Lỗi không có status = mất kết nối. */
+  function isAuthError(er) { return !!er && (er.status === 401 || er.code === 'PGRST301' || /jwt.*expired/i.test(String(er.message || ''))); }
+  function humanize(er) {
+    var msg = String((er && er.message) || '');
+    if (er && er.unconfirmed) return 'Không xác nhận được việc lưu. Đánh giá của bạn CHƯA được ghi nhận, vui lòng thử lại.';
+    if (/rate_limited/.test(msg)) return 'Bạn thao tác quá nhanh, vui lòng đợi 30 giây.';
+    if (isAuthError(er)) return 'Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại.';
+    if (er && (er.status === 403 || er.code === '42501')) return 'Tài khoản của bạn không có quyền thực hiện thao tác này.';
+    if (er && er.status === 429) return 'Có quá nhiều yêu cầu, vui lòng thử lại sau ít phút.';
+    if (er && (er.code === '23514' || er.status === 400 || er.status === 422)) return 'Nội dung chưa hợp lệ. Hãy chọn 1–5 sao và nhập nội dung từ 10 đến 1000 ký tự.';
+    if (er && er.status >= 500) return 'Máy chủ đang gặp sự cố, vui lòng thử lại sau.';
+    if (er && er.timeout) return 'Máy chủ phản hồi quá lâu. Đánh giá của bạn chưa được gửi, vui lòng thử lại.';
+    if (!er || !er.status) return 'Không kết nối được máy chủ. Hãy kiểm tra mạng rồi thử lại; đánh giá của bạn chưa được gửi.';
+    return 'Có lỗi xảy ra (' + er.status + '). Vui lòng thử lại.';
   }
 
   /* ---------------- kho dữ liệu (live / demo) ---------------- */
@@ -95,7 +137,7 @@
         title: v[2],
         content: v[1],
         created_at: new Date(Date.now() - v[4] * 86400000).toISOString(),
-        display_name: v[0],
+        display_name: v[0] + ' (DEMO)',
         verified: false,
         demo: true
       };
@@ -115,12 +157,12 @@
     save: function (v) {
       if (DEMO) { var d = JSON.parse(localStorage.getItem(DEMO_KEY) || '[]'); var i = d.findIndex(function (x) { return x.user_id === session.user.id; }); var rec = { id: i >= 0 ? d[i].id : 'demo-me', user_id: session.user.id, rating: v.rating, title: v.title, content: v.content, created_at: new Date().toISOString(), display_name: 'Bạn (DEMO)', verified: false, demo: true }; if (i >= 0) d[i] = rec; else d.unshift(rec); localStorage.setItem(DEMO_KEY, JSON.stringify(d)); return Promise.resolve(rec); }
       /* user_id KHÔNG gửi từ frontend: server tự gán auth.uid() */
-      return api('/rest/v1/reviews?on_conflict=user_id', { method: 'POST', prefer: 'resolution=merge-duplicates,return=representation', body: { rating: v.rating, title: v.title || null, content: v.content } });
-    },
-    remove: function () {
-      if (DEMO) { var d = JSON.parse(localStorage.getItem(DEMO_KEY) || '[]').filter(function (x) { return x.user_id !== session.user.id; }); localStorage.setItem(DEMO_KEY, JSON.stringify(d)); return Promise.resolve(); }
-      return api('/rest/v1/reviews?user_id=eq.' + encodeURIComponent(session.user.id), { method: 'DELETE' });
+      return api('/rest/v1/reviews?on_conflict=user_id', { method: 'POST', prefer: 'resolution=merge-duplicates,return=representation', body: { rating: v.rating, title: v.title || null, content: v.content } }).then(function (res) {
+        if (!Array.isArray(res) || !res.length) { var e = new Error('unconfirmed'); e.unconfirmed = true; throw e; }   /* 2xx nhưng không có hàng trả về => không báo thành công giả */
+        return res[0];
+      });
     }
+    /* Không có remove(): RBAC của DB không cho thành viên xoá review. Xoá/kiểm duyệt là việc của admin qua RPC admin_delete_review. */
   };
 
   /* ---------------- thành phần giao diện ---------------- */
@@ -194,7 +236,11 @@
     if (!LIVE && !DEMO) { body.appendChild(el('h2', 'gr-dialog__h', 'Tính năng đang được thiết lập')); body.appendChild(el('p', '', 'Hệ thống đánh giá chưa được kết nối cơ sở dữ liệu. Vui lòng quay lại sau hoặc liên hệ cửa hàng.')); d.showModal(); return; }
     if (!session) return loginView(body, d, after);
     body.appendChild(el('p', 'gr-loading', 'Đang tải…')); d.showModal();
-    store.mine().then(function (mine) { formView(body, d, mine, after); }).catch(function (e) { body.textContent = ''; body.appendChild(el('p', 'gr-err', 'Không tải được dữ liệu: ' + e.message)); });
+    store.mine().then(function (mine) { formView(body, d, mine, after); }).catch(function (e) {
+      body.textContent = '';
+      if (isAuthError(e)) { saveSession(null); return loginView(body, d, after); }
+      body.appendChild(el('p', 'gr-err', humanize(e)));
+    });
   }
   function loginView(body, d, after) {
     body.appendChild(el('h2', 'gr-dialog__h', 'Đăng nhập để viết đánh giá'));
@@ -211,15 +257,16 @@
       f.append(em, s, m);
       f.onsubmit = function (e) { e.preventDefault(); s.disabled = true;
         api('/auth/v1/otp', { method: 'POST', body: { email: em.value.trim(), create_user: true, options: { emailRedirectTo: location.origin + location.pathname } }, token: CFG.key })
-          .then(function () { m.textContent = 'Đã gửi! Hãy mở email và bấm vào liên kết để đăng nhập.'; }).catch(function (er) { m.textContent = 'Không gửi được: ' + er.message; m.className = 'gr-msg is-bad'; }).then(function () { s.disabled = false; }); };
+          .then(function () { m.textContent = 'Đã gửi! Hãy mở email và bấm vào liên kết để đăng nhập.'; }).catch(function (er) { m.textContent = 'Không gửi được liên kết đăng nhập. ' + humanize(er); m.className = 'gr-msg is-bad'; }).then(function () { s.disabled = false; }); };
       body.appendChild(el('p', 'gr-or', 'hoặc')); body.appendChild(f);
     }
-    d.showModal();
+    if (!d.open) d.showModal();
   }
   function formView(body, d, mine, after) {
     body.textContent = '';
     body.appendChild(el('h2', 'gr-dialog__h', mine ? 'Sửa đánh giá của bạn' : 'Viết đánh giá'));
     if (mine && mine.status === 'pending') body.appendChild(el('p', 'gr-note', 'Đánh giá của bạn đang chờ duyệt. Sau khi được duyệt sẽ hiển thị công khai.'));
+    if (mine) body.appendChild(el('p', 'gr-note', 'Cần gỡ đánh giá? Vui lòng liên hệ cửa hàng.'));
     var f = el('form', 'gr-form'), rating = mine ? mine.rating : 0;
     var rs = el('div', 'gr-rate'); rs.setAttribute('role', 'radiogroup'); rs.setAttribute('aria-label', 'Chấm điểm');
     var btns = [1, 2, 3, 4, 5].map(function (n) { var b = el('button', 'gr-rate__s', '★'); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', n + ' sao'); b.onclick = function () { rating = n; paint(); }; rs.appendChild(b); return b; });
@@ -229,7 +276,6 @@
     var hp = el('input'); hp.type = 'text'; hp.name = 'website'; hp.tabIndex = -1; hp.autocomplete = 'off'; hp.className = 'gr-hp'; hp.setAttribute('aria-hidden', 'true');
     var m = el('p', 'gr-msg'); m.setAttribute('aria-live', 'polite');
     var row = el('div', 'gr-actions'); var sub = el('button', 'gear-btn gear-btn--dark', mine ? 'Cập nhật đánh giá' : 'Submit Review'); sub.type = 'submit'; row.appendChild(sub);
-    if (mine) { var del = el('button', 'gr-del', 'Xóa đánh giá'); del.type = 'button'; del.onclick = function () { if (!confirm('Xóa đánh giá của bạn?')) return; store.remove().then(function () { toast('Đã xóa đánh giá.'); d.close(); after && after(); }).catch(function (e) { m.textContent = 'Lỗi: ' + e.message; m.className = 'gr-msg is-bad'; }); }; row.appendChild(del); }
     var lo = el('button', 'gr-del', 'Đăng xuất'); lo.type = 'button'; lo.onclick = function () { saveSession(null); d.close(); toast('Đã đăng xuất.'); }; row.appendChild(lo);
     f.append(rs, t, c, hp, m, row); body.appendChild(f);
     f.onsubmit = function (e) {
@@ -240,8 +286,8 @@
         toast(DEMO ? 'Đã lưu (DEMO).' : 'Đã gửi! Đánh giá sẽ hiển thị sau khi được duyệt.'); d.close(); after && after();
       }).catch(function (er) {
         m.className = 'gr-msg is-bad';
-        m.textContent = /rate_limited/.test(er.message) ? 'Bạn thao tác quá nhanh, vui lòng đợi 30 giây.' : (er.status === 401 ? 'Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại.' : 'Không gửi được: ' + er.message);
-        if (er.status === 401) saveSession(null);
+        m.textContent = humanize(er);
+        if (isAuthError(er)) saveSession(null);
       }).then(function () { sub.disabled = false; });
     };
   }
@@ -276,6 +322,8 @@
 
   /* ---------------- khởi động ---------------- */
   function boot() {
+    purgeDemoResidue();
+    if (DEMO) { try { console.warn('[reviews] CHẾ ĐỘ DEMO (localhost): dữ liệu giả, chỉ lưu trong trình duyệt này.'); } catch (e) {} }
     loadSession();
     consumeHash().then(function () {
       loadSession();

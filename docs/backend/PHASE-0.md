@@ -28,7 +28,7 @@ Khôi phục khi cần: `git checkout baseline-pre-backend-20261209` (xem code) 
 | `supabase/migrations/20261209000000_baseline_reviews.sql` | Baseline = bản sao byte-by-byte của `supabase/schema.sql` (tại thời điểm Giai đoạn 0) |
 | `supabase/rollbacks/20261209000000_baseline_reviews.down.sql` | Hoàn tác baseline, có chốt chặn xác nhận |
 | `supabase/tests/00_baseline_rls.test.sql` | Test RLS: khách, người dùng, chống giả mạo, rate limit, ràng buộc dữ liệu |
-| `supabase/tests/_stub_supabase_auth.sql` | Giả lập `auth.*` cho Postgres thuần (không dùng trên Supabase) |
+| `supabase/tests/_stub_supabase_auth.sql` | (đã chuyển sang `tools/local-pg/stub_supabase_auth.sql` ở Phase 0.2; tệp cũ chỉ còn là placeholder vô hại, có thể xoá) |
 | `supabase/tests/run-local-tests.sh` | Chạy up×2 → test → chặn rollback → rollback → up lại → test |
 | `supabase/README.md` | Quy ước migration, cách áp dụng lên DEV, cách rollback |
 | `.env.example` | Mẫu biến môi trường DEV (không có giá trị thật) |
@@ -50,7 +50,7 @@ Cài đặt: giải nén gói vào **thư mục gốc repo**. Không file nào t
 - **Chưa chạy trên Supabase thật.** `auth.users` thật có nhiều cột hơn bản stub; nếu phần dựng dữ liệu của test lỗi trên project DEV thì chỉ cần chỉnh lệnh `insert into auth.users`.
 - `supabase init/link/db push` chưa chạy thử (cần project DEV của bạn).
 - Script `.sh` chưa thử trên Windows Git Bash.
-- **Test Admin chưa thể có** vì baseline chưa có `admin_roles`. Đã để chỗ T5 trong file test; sẽ viết cùng Giai đoạn 1.
+- Test Admin: đã có từ Phase 0.1 (`01_review_rbac.test.sql`).
 - Frontend chưa được nối với Supabase (`window.GEAR.reviews` vẫn rỗng). Việc nối URL/anon key của DEV sẽ làm ở giai đoạn sau bằng file mới, không sửa HTML hàng loạt.
 
 ## 6. Đối chiếu 10 yêu cầu của bạn
@@ -58,8 +58,8 @@ Cài đặt: giải nén gói vào **thư mục gốc repo**. Không file nào t
 2. Không `build.py`, không ghi đè Frontend → ✔ (0 file có sẵn bị sửa).
 3. Không đổi giao diện → ✔.
 4. Migration rõ ràng + rollback → ✔ (baseline, đã test khứ hồi).
-5. RLS test khách + Admin → khách/người dùng ✔; Admin → chờ Giai đoạn 1.
-6. Admin không cấp qua đăng ký → baseline chưa có role admin nào; luật cho Giai đoạn 1: `admin_roles` không có policy ghi cho `anon/authenticated`, chỉ cấp bằng SQL do chủ project chạy.
+5. RLS test khách + Admin → khách/người dùng ✔ (Phase 0); Admin ✔ (Phase 0.1: `01_review_rbac.test.sql`).
+6. Admin không cấp qua đăng ký → ✔ Phase 0.1: `admin_roles` không có policy và không có GRANT cho `anon/authenticated`; chỉ cấp bằng SQL do chủ project chạy.
 7. Snapshot đơn hàng → Giai đoạn 3.
 8. Không SQL lên production → ✔ (chưa chạy SQL lên bất kỳ Supabase nào).
 9. Giữ `catalog.json` fallback → ✔ (không đụng).

@@ -3,8 +3,14 @@
 --  Chạy được trên: Supabase DEVELOPMENT project (SQL Editor) hoặc Postgres thuần đã nạp _stub_supabase_auth.sql.
 --  Toàn bộ nằm trong một transaction và ROLLBACK ở cuối: không để lại dữ liệu, kể cả các GRANT tạm.
 --  Mô phỏng khách/thành viên/admin bằng request.jwt.claims + SET ROLE (giống PostgREST). Lỗi = "FAIL …"; thành công in dòng OK.
+--
+--  AN TOÀN TRÊN DB CÓ DỮ LIỆU THẬT: mọi assertion so sánh theo số liệu đo ngay trước đó (không giả định DB rỗng) và mọi lệnh ghi bằng quyền
+--  owner chỉ chạm các dòng fixture (user id aaaaaaaa-0000-0000-0000-0000000000xx, email *@test.local). Mọi thứ nằm trong 1 transaction.
+--  Nếu script bị dừng giữa chừng (lỗi/FAIL/đứt kết nối) hãy chạy NGAY:  rollback;
+--  Nếu vì lý do nào đó đã lỡ commit, dọn bằng (chỉ xoá fixture):  delete from auth.users where email like '%@test.local' and id::text like 'aaaaaaaa-0000-0000-0000-%';
 -- ============================================================
 begin;
+select set_config('t.p0', (select count(*) from public.profiles)::text, true);   -- số hồ sơ trước khi dựng fixture
 
 -- ---------- helper (hàm tạm, mất khi hết phiên) ----------
 create function pg_temp.u(n int) returns uuid language sql as $$ select ('aaaaaaaa-0000-0000-0000-' || lpad(to_hex(n), 12, '0'))::uuid $$;
@@ -38,21 +44,24 @@ insert into public.reviews (user_id, rating, title, content, status, is_demo) va
   (pg_temp.u(15), 2, 'F reject','Review bị từ chối của F, đủ dài.',    'rejected', false);
 insert into public.admin_roles (user_id) values (pg_temp.u(14));      -- cấp admin = thao tác của owner, không qua API
 alter table public.reviews disable trigger reviews_rules;
-update public.reviews set updated_at = now() - interval '1 minute';
+update public.reviews set updated_at = now() - interval '1 minute' where user_id in (select pg_temp.u(g) from generate_series(10, 16) g);   -- chỉ fixture
 alter table public.reviews enable trigger reviews_rules;
 
 -- ---------- T1: hồ sơ tự tạo ----------
 do $$ begin
-  perform pg_temp.must((select count(*) from public.profiles) = 7, 'T1 profiles phải có 7 dòng');
+  perform pg_temp.must((select count(*) from public.profiles) = current_setting('t.p0')::bigint + 7, 'T1 trigger phải tạo đúng 7 hồ sơ cho 7 fixture');
   perform pg_temp.must((select verified from public.profiles where id = pg_temp.u(10)), 'T1 A phải verified');
   perform pg_temp.must(not (select verified from public.profiles where id = pg_temp.u(11)), 'T1 B chưa xác nhận email');
 end $$;
 
 -- ---------- T2: KHÁCH (anon) ----------
 do $$ begin
+  perform pg_temp.must((select count(*) from public.reviews_public v join public.reviews r on r.id = v.id where r.status <> 'approved' or r.is_demo) = 0, 'T2 reviews_public chứa review không phải approved/không demo');
+  perform set_config('t.pub', (select count(*) from public.reviews where status = 'approved' and not is_demo)::text, true);
   perform pg_temp.as_anon();
-  perform pg_temp.must(pg_temp.num('select count(*) from public.reviews_public') = 1, 'T2 reviews_public chỉ được có 1 review (approved, không demo)');
-  perform pg_temp.must(pg_temp.num($q$select count(*) from public.reviews_public where user_id <> pg_temp.u(10)$q$) = 0, 'T2 lộ review pending/rejected/demo');
+  perform pg_temp.must(pg_temp.num('select count(*) from public.reviews_public') = current_setting('t.pub')::bigint, 'T2 reviews_public phải có đúng số review approved không-demo');
+  perform pg_temp.must(pg_temp.num($q$select count(*) from public.reviews_public where user_id in (select pg_temp.u(g) from generate_series(11, 16) g)$q$) = 0, 'T2 lộ review pending/rejected/demo của fixture');
+  perform pg_temp.must(pg_temp.num($q$select count(*) from public.reviews_public where user_id = pg_temp.u(10)$q$) = 1, 'T2 review approved của A phải công khai');
   perform pg_temp.must(pg_temp.num($q$select count(*) from information_schema.columns where table_schema='public' and table_name='reviews_public' and column_name ilike '%email%'$q$) = 0, 'T2 reviews_public lộ email');
   perform pg_temp.must(pg_temp.expect('select 1 from public.reviews') = '42501', 'T2 khách đọc được bảng reviews');
   perform pg_temp.must(pg_temp.expect('select 1 from public.profiles') = '42501', 'T2 khách đọc được profiles');
@@ -72,6 +81,7 @@ end $$;
 
 -- ---------- T3: THÀNH VIÊN A (không phải admin) ----------
 do $$ begin
+  perform set_config('t.r3', (select count(*) from public.reviews)::text, true);
   perform pg_temp.as_user(10);
   perform pg_temp.must(pg_temp.num('select count(*) from public.reviews') = 1, 'T3 A phải thấy đúng 1 review (của mình)');
   perform pg_temp.must(pg_temp.num($q$select count(*) from public.reviews where user_id = pg_temp.u(11)$q$) = 0, 'T3 A thấy review của B');
@@ -105,7 +115,7 @@ do $$ begin
   perform pg_temp.must(pg_temp.errmsg($q$update public.reviews set content = 'Sửa lần hai ngay lập tức.' where user_id = pg_temp.u(10)$q$) = 'rate_limited', 'T3 thiếu rate limit 30s');
   perform pg_temp.as_owner();
   perform pg_temp.must((select status from public.reviews where user_id = pg_temp.u(10)) = 'pending', 'T3 review đã sửa phải về pending');
-  perform pg_temp.must((select count(*) from public.reviews) = 4, 'T3 số review thay đổi ngoài ý muốn');
+  perform pg_temp.must((select count(*) from public.reviews) = current_setting('t.r3')::bigint, 'T3 số review thay đổi ngoài ý muốn');
   perform pg_temp.must((select status from public.reviews where user_id = pg_temp.u(11)) = 'pending', 'T3 review của B bị đổi');
 end $$;
 
@@ -133,10 +143,12 @@ end $$;
 
 -- ---------- T5: ADMIN E ----------
 do $$ declare b_upd text; c_id text; begin
+  perform set_config('t.rall', (select count(*) from public.reviews)::text, true);
+  perform set_config('t.pall', (select count(*) from public.profiles)::text, true);
   perform pg_temp.as_user(14);
   perform pg_temp.must(pg_temp.num('select public.is_admin()::int') = 1, 'T5 E phải là admin');
-  perform pg_temp.must(pg_temp.num('select count(*) from public.reviews') = 5, 'T5 admin phải thấy tất cả 5 review');
-  perform pg_temp.must(pg_temp.num('select count(*) from public.profiles') = 7, 'T5 admin phải thấy tất cả hồ sơ');
+  perform pg_temp.must(pg_temp.num('select count(*) from public.reviews') = current_setting('t.rall')::bigint, 'T5 admin phải thấy TẤT CẢ review');
+  perform pg_temp.must(pg_temp.num('select count(*) from public.profiles') = current_setting('t.pall')::bigint, 'T5 admin phải thấy TẤT CẢ hồ sơ');
   b_upd := pg_temp.txt($q$select updated_at::text from public.reviews where user_id = pg_temp.u(11)$q$);
   -- duyệt
   perform pg_temp.must(pg_temp.txt($q$select (public.admin_set_review_status(r.id, 'approved')).status from public.reviews r where r.user_id = pg_temp.u(11)$q$) = 'approved', 'T5 admin duyệt thất bại');
@@ -159,16 +171,16 @@ do $$ declare b_upd text; c_id text; begin
   perform pg_temp.must(pg_temp.txt(format('select public.admin_delete_review(%L::uuid)::text', c_id)) = 'true', 'T5 admin xoá thất bại');
   perform pg_temp.must(pg_temp.txt(format('select public.admin_delete_review(%L::uuid)::text', c_id)) = 'false', 'T5 xoá lần hai phải trả false');
   perform pg_temp.must(pg_temp.num(format('select count(*) from public.reviews where id = %L::uuid', c_id)) = 0, 'T5 review đã xoá vẫn còn');
-  perform pg_temp.must(pg_temp.num('select count(*) from public.reviews') = 4, 'T5 sau khi xoá phải còn 4 review');
+  perform pg_temp.must(pg_temp.num('select count(*) from public.reviews') = current_setting('t.rall')::bigint - 1, 'T5 sau khi xoá phải ít hơn đúng 1 review');
   -- admin cũng KHÔNG ghi trực tiếp vào bảng / tự nhân quyền từ client: chỉ qua hàm admin_*
   perform pg_temp.must(pg_temp.expect($q$update public.reviews set status = 'approved'$q$) = '42501', 'T5 admin UPDATE trực tiếp cột status');
   perform pg_temp.must(pg_temp.expect('delete from public.reviews') = '42501', 'T5 admin DELETE trực tiếp');
   perform pg_temp.must(pg_temp.expect($q$insert into public.admin_roles (user_id) values (pg_temp.u(10))$q$) = '42501', 'T5 admin cấp admin cho người khác từ client');
   perform pg_temp.must(pg_temp.expect('select 1 from public.admin_roles') = '42501', 'T5 admin đọc trực tiếp admin_roles');
   perform pg_temp.as_owner();
-  perform pg_temp.must((select count(*) from public.review_moderation_log) = 4, 'T5 nhật ký phải có 4 dòng (duyệt, từ chối, duyệt A, xoá)');
+  perform pg_temp.must((select count(*) from public.review_moderation_log where admin_id = pg_temp.u(14)) = 4, 'T5 nhật ký phải có 4 dòng của admin E (duyệt, từ chối, duyệt A, xoá)');
   perform pg_temp.must((select count(*) from public.review_moderation_log where action = 'deleted' and snapshot->>'content' = 'Review demo đã duyệt của C ở đây.' and admin_id = pg_temp.u(14)) = 1, 'T5 nhật ký xoá thiếu snapshot/admin');
-  perform pg_temp.must((select count(*) from public.review_moderation_log where action = 'approved' and previous_status = 'pending') = 2, 'T5 nhật ký duyệt sai previous_status');
+  perform pg_temp.must((select count(*) from public.review_moderation_log where admin_id = pg_temp.u(14) and action = 'approved' and previous_status = 'pending') = 2, 'T5 nhật ký duyệt sai previous_status');
 end $$;
 
 -- ---------- T6: giả mạo admin từ phía client ----------
@@ -202,12 +214,13 @@ end $$;
 do $$ begin
   perform pg_temp.as_owner();
   insert into public.admin_roles (user_id) values (pg_temp.u(14));      -- dựng lại 1 dòng để test update/delete có ý nghĩa
+  perform set_config('t.ar', (select count(*) from public.admin_roles)::text, true);
   -- (a) nới nhầm quyền DELETE trên reviews: không có policy DELETE => 0 dòng
   grant delete on public.reviews to authenticated;
   perform pg_temp.as_user(10);
   perform pg_temp.must(pg_temp.rows('delete from public.reviews') = 0, 'T7a RLS không chặn DELETE khi GRANT bị nới');
   perform pg_temp.as_owner();
-  perform pg_temp.must((select count(*) from public.reviews) = 4, 'T7a review bị xoá dù không có policy DELETE');
+  perform pg_temp.must((select count(*) from public.reviews) = current_setting('t.rall')::bigint - 1, 'T7a review bị xoá dù không có policy DELETE');
   revoke delete on public.reviews from authenticated;
   -- (b) nới nhầm quyền UPDATE cột quản trị: trigger vẫn ép pending/is_demo=false/giữ user_id
   grant update (status, is_demo, user_id) on public.reviews to authenticated;
@@ -230,7 +243,7 @@ do $$ begin
   perform pg_temp.must(pg_temp.rows('delete from public.admin_roles') = 0, 'T7c RLS không chặn DELETE admin_roles');
   perform pg_temp.must(pg_temp.num('select count(*) from public.admin_roles') = 0, 'T7c RLS không chặn SELECT admin_roles');
   perform pg_temp.as_owner();
-  perform pg_temp.must((select count(*) from public.admin_roles) = 1, 'T7c admin_roles bị đổi');
+  perform pg_temp.must((select count(*) from public.admin_roles) = current_setting('t.ar')::bigint, 'T7c admin_roles bị đổi');
   revoke select, insert, update, delete on public.admin_roles from authenticated;
 end $$;
 
