@@ -1,0 +1,66 @@
+/* Giao diện tài khoản GEAR RUNWAY: trắng / đen / cam. Mọi class đều có tiền tố gra- để không ảnh hưởng trang. */
+.gra-trigger { display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0; cursor: pointer; color: inherit; }
+.gra-initial { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: #0e0e0e; color: #fff; box-shadow: 0 0 0 2px #E96818; font: 700 13px/1 var(--gear-font, system-ui, sans-serif); }
+.gra-initial--lg { width: 52px; height: 52px; font-size: 21px; }
+
+.gra-dialog { box-sizing: border-box; width: min(440px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; margin: auto; padding: 0; border: 0; border-top: 4px solid #E96818; border-radius: 22px; background: #fff; color: #0e0e0e; font-family: var(--gear-font, system-ui, sans-serif); text-align: left; box-shadow: 0 30px 80px rgba(0, 0, 0, .28); }
+.gra-dialog::backdrop { background: rgba(8, 8, 8, .6); backdrop-filter: blur(4px); }
+.gra-body { padding: 30px 28px 28px; }
+.gra-x { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: #0e0e0e; font-size: 26px; line-height: 1; cursor: pointer; }
+.gra-x:hover { background: #f2f2f2; }
+.gra-dialog .gra-eyebrow { margin: 0 0 8px; color: #b84d0b; font-size: 11px; font-weight: 700; letter-spacing: .18em; }
+.gra-dialog .gra-title { margin: 0 0 8px; font-family: var(--gear-font, system-ui, sans-serif); font-size: 28px; font-weight: 800; font-style: italic; text-transform: uppercase; line-height: 1.2; letter-spacing: -.02em; color: #0e0e0e; }
+.gra-dialog .gra-sub { margin: 0 0 18px; color: #5c5c5c; font-size: 14px; line-height: 1.5; }
+
+.gra-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 18px; padding: 4px; border-radius: 99px; background: #f1f1f1; }
+.gra-tab { min-height: 40px; border: 0; border-radius: 99px; background: transparent; color: #0e0e0e; font: 600 14px/1 var(--gear-font, system-ui, sans-serif); cursor: pointer; }
+.gra-tab[aria-pressed="true"] { background: #0e0e0e; color: #fff; }
+
+.gra-form { display: grid; gap: 12px; margin: 0; }
+.gra-field { display: grid; gap: 6px; margin: 0; font-size: 13px; font-weight: 600; }
+.gra-field input { box-sizing: border-box; width: 100%; min-height: 48px; margin: 0; padding: 12px 14px; border: 1px solid #d6d6d6; border-radius: 12px; background: #fff; color: #0e0e0e; font: 400 16px/1.3 var(--gear-font, system-ui, sans-serif); }
+.gra-field input:focus { outline: 2px solid #E96818; outline-offset: 1px; border-color: transparent; }
+.gra-dialog .gra-msg { margin: 0; color: #1f6b3a; font-size: 13px; line-height: 1.45; }
+.gra-dialog .gra-msg:empty { display: none; }
+.gra-dialog .gra-msg.is-bad { color: #b3261e; }
+.gra-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 50px; margin: 0; border: 0; border-radius: 99px; background: #0e0e0e; color: #fff; font: 700 15px/1 var(--gear-font, system-ui, sans-serif); cursor: pointer; transition: background-color .2s; }
+.gra-btn:hover { background: #E96818; color: #0e0e0e; }
+.gra-btn:disabled { cursor: wait; opacity: .7; }
+.gra-btn.is-loading::before { content: ""; width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: gra-spin .7s linear infinite; }
+.gra-dialog button:focus-visible, .gra-trigger:focus-visible { outline: 2px solid #E96818; outline-offset: 2px; }
+@keyframes gra-spin { to { transform: rotate(360deg); } }
+
+.gra-card { display: flex; align-items: center; gap: 16px; margin: 6px 0 18px; padding: 18px; border: 1px solid #e6e6e6; border-radius: 16px; }
+.gra-info { display: grid; gap: 3px; min-width: 0; overflow-wrap: anywhere; }
+.gra-info strong { font-size: 17px; }
+.gra-info span { color: #5c5c5c; font-size: 13px; }
+.gra-info em { color: #b84d0b; font-size: 12px; font-style: normal; font-weight: 700; }
+
+.gra-toast { position: fixed; z-index: 10000; left: 50%; bottom: 24px; transform: translateX(-50%); box-sizing: border-box; width: max-content; max-width: calc(100vw - 24px); padding: 13px 20px; border-left: 4px solid #E96818; border-radius: 12px; background: #0e0e0e; color: #fff; font: 600 14px/1.4 var(--gear-font, system-ui, sans-serif); box-shadow: 0 12px 30px rgba(0, 0, 0, .25); }
+.gra-toast.is-bad { border-left-color: #ff5a4f; }
+
+@media (max-width: 480px) {
+  .gra-body { padding: 28px 20px 22px; }
+  .gra-dialog .gra-title { font-size: 24px; }
+}
+
+/* Header dưới 750px: cột giỏ hàng của theme chỉ rộng 44px -> nới đủ cho 2 nút, tránh đè nút tìm kiếm */
+@media (max-width: 749px) {
+  .header__columns:has(.gra-trigger) { grid-template-columns: minmax(0, 1fr) 44px 88px 44px !important; }
+}
+@media (max-width: 359px) {
+  .header__columns:has(.gra-trigger) { grid-template-columns: minmax(0, 1fr) 40px 76px 40px !important; }
+  .gra-trigger, .header__columns:has(.gra-trigger) header-actions .header-actions__action { min-width: 38px; width: 38px; }
+}
+/* 750–989px: chỉ khi theme đã tự chuyển sang menu ngăn kéo */
+@media (min-width: 750px) and (max-width: 989px) {
+  header-component[data-menu-style="drawer"] .header__columns:has(.gra-trigger) { grid-template-columns: minmax(0, 1fr) 44px 88px 44px !important; }
+}
+/* Trong trường hợp đó cột tìm kiếm chỉ rộng 44px: thu ô tìm kiếm về biểu tượng */
+@media (min-width: 750px) and (max-width: 989px) {
+  header-component[data-menu-style="drawer"] .header__columns:has(.gra-trigger) .search-pill-label { display: none; }
+  header-component[data-menu-style="drawer"] .header__columns:has(.gra-trigger) .search-pill-button { box-sizing: border-box; width: 44px; min-width: 44px; padding: 0; justify-content: center; }
+}
+
+.gra-link { display: block; margin: 14px auto 0; min-height: 36px; border: 0; background: none; color: #0e0e0e; font: 600 13px/1.4 var(--gear-font, system-ui, sans-serif); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.gra-link:hover { color: #b84d0b; }

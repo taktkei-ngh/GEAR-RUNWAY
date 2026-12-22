@@ -1,0 +1,8 @@
+{
+  // Worker "gaming-gear": chỉ phục vụ file tĩnh ở thư mục gốc, không có Worker script.
+  // File nội bộ không công khai được liệt kê trong .assetsignore.
+  "name": "gaming-gear",
+  "compatibility_date": "2026-12-17",
+  "observability": { "enabled": true },
+  "assets": { "directory": "." }
+}

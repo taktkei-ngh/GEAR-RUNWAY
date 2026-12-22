@@ -851,3 +851,13 @@ document.addEventListener('submit', function (e) {
     e.preventDefault(); b.click();
   });
 })();
+
+/* Tài khoản (Supabase Auth): nạp auth.css, auth-config.js, auth.js cạnh file này. Khách không đăng nhập vẫn dùng trang bình thường. */
+(function (me) {
+  if (!me || !me.src) return;
+  var base = me.src.replace(/gear\.js.*$/, ''), v = '?v=20261222-auth2';
+  var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = base + 'auth.css' + v; document.head.appendChild(css);
+  ['auth-config.js', 'auth.js'].forEach(function (f) {
+    var s = document.createElement('script'); s.src = base + f + v; s.async = false; document.head.appendChild(s);
+  });
+})(document.currentScript);
