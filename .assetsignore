@@ -1,0 +1,17 @@
+# Không tải các mục này lên Cloudflare (storefront không cần khi chạy)
+.git
+.github
+.gitignore
+.env*
+.dev.vars*
+.wrangler
+.npmrc
+.DS_Store
+node_modules
+wrangler.jsonc
+/_src
+/docs
+/supabase
+/tools
+/chay-website.bat
+/chay-website.sh
